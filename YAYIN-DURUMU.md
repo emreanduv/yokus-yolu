@@ -19,7 +19,7 @@ Görseller: `store/screenshots/{tr,en}/{iphone69,ipad13,play}` (`python3 araclar
 - [x] 21 Kas 2026: **1.0.0 App Store'da yayında** (store/SON-SURUM = 1.0.0).
 - [x] 21 Kas 2026 12:4x: 1.0.1 (6) (Taros 12, Serbest Sürüş ilk sekme, takla rampaları, menü yerini korur) Emre onayıyla App Review'a gönderildi (appstore-gonder.yml)
 - [x] 21 Kas 2026 ~22:45: **1.0.1 App Store'da yayında** (acil inceleme). 
-- [ ] 1.0.2 (8): beş yeni araç (Marat 124, Egga, Bücek 75, Kersan Jast, Anadal STK-16); çerçeve evren kitabı 4e. 1.0.1 onaylanınca App Store'a gönderilecek.
+- [x] 21 Kas 2026 23:18: 1.0.2 (8) Emre onayıyla App Review'a gönderildi — beş yeni araç (Marat 124, Egga, Bücek 75, Kersan Jast, Anadal STK-16); çerçeve evren kitabı 4e. 1.0.1 onaylanınca App Store'a gönderilecek.
 - Derleme tetikleri: `store/TETIK-IOS` (iOS derle), `store/DERLEME` (beklenen derleme no; TestFlight'a aç), `store/TETIK-APPSTORE` (metin, görsel, fiyat, IAP, derleme seçimi)
 - [ ] Emre: Play Console'da "Uygulama oluştur" (ücretli) + kapalı test listesi
 - [ ] TestFlight + Play kapalı test → cihazda doğrulama → incelemeye gönder
