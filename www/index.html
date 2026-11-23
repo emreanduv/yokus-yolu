@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js"></script>
+<head><script src="ses-kurtarici.js"></script><script src="muzik/mranduv-fm.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Yokuş Yolu</title>
@@ -95,6 +95,7 @@ html,body{margin:0;height:100%;background:#0c1426;overflow:hidden;font:500 15px/
 .bb.fin{background:linear-gradient(#ffe39a,var(--gold))}
 .note{padding:8px 2px 2px;color:#4a3a22;font-size:12.5px}
 #hudBtns{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));display:none;gap:8px;z-index:5}
+#hFM{font:900 13px "DM Sans";letter-spacing:.5px}#hFM.onair{color:#ffcf4a;border-color:#ffcf4a;box-shadow:0 0 10px rgba(255,207,74,.5)}#fmTk{position:fixed;z-index:12;top:calc(max(8px,env(safe-area-inset-top)) + 54px);right:max(10px,env(safe-area-inset-right));max-width:60vw;padding:5px 10px;border-radius:9px;background:rgba(16,28,51,.88);border:1px solid #ffcf4a;color:#ffcf4a;font:700 14px "Barlow Condensed",sans-serif;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ib{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(16,28,51,.6);color:#fff;font:900 16px 'DM Sans';display:flex;align-items:center;justify-content:center;cursor:pointer}
 .pedal{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));width:clamp(90px,15vw,140px);height:clamp(110px,19vw,170px);display:none;z-index:4;cursor:pointer}
 .pedal svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
@@ -189,7 +190,7 @@ html,body{margin:0;height:100%;background:#0c1426;overflow:hidden;font:500 15px/
     </div></div>
 </div>
 
-<div id="hudBtns"><button class="ib" id="hSnd">🔊</button><button class="ib" id="hPause">II</button></div>
+<div id="fmTk"></div><div id="hudBtns"><button class="ib" id="hFM" hidden>FM</button><button class="ib" id="hSnd">🔊</button><button class="ib" id="hPause">II</button></div>
 <div id="brk" class="pedal"><svg viewBox="0 0 100 120"><defs><linearGradient id="pg1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9aa3ae"/><stop offset="1" stop-color="#4b525b"/></linearGradient></defs><rect x="8" y="6" width="84" height="108" rx="16" fill="url(#pg1)" stroke="#e7ecf2" stroke-width="3"/><g stroke="#2a2f36" stroke-width="5" stroke-linecap="round" opacity=".7"><line x1="24" y1="30" x2="76" y2="30"/><line x1="24" y1="48" x2="76" y2="48"/><line x1="24" y1="66" x2="76" y2="66"/><line x1="24" y1="84" x2="76" y2="84"/></g><text x="50" y="108" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="15" fill="#fff" id="brkT">FREN</text></svg></div>
 <div id="gas" class="pedal"><svg viewBox="0 0 100 120"><defs><linearGradient id="pg2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8ad04f"/><stop offset="1" stop-color="#2f6f16"/></linearGradient></defs><rect x="14" y="2" width="72" height="116" rx="14" fill="url(#pg2)" stroke="#e7f7d8" stroke-width="3"/><g stroke="#1d4a0c" stroke-width="5" stroke-linecap="round" opacity=".6"><line x1="30" y1="22" x2="70" y2="22"/><line x1="30" y1="40" x2="70" y2="40"/><line x1="30" y1="58" x2="70" y2="58"/><line x1="30" y1="76" x2="70" y2="76"/></g><text x="50" y="108" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="15" fill="#fff" id="gasT">GAZ</text></svg></div>
 <div id="fullp" class="scr"><div class="panel box"><div class="hdr"><span id="fH"></span><span>★</span></div><div class="body">
@@ -199,6 +200,7 @@ html,body{margin:0;height:100%;background:#0c1426;overflow:hidden;font:500 15px/
 <div id="setp" class="scr"><div class="panel box"><div class="hdr"><span id="sH"></span><button class="btn" id="sClose" style="padding:3px 12px;font-size:15px">✕</button></div><div class="body">
   <div class="setrow"><span id="sLangL"></span><span><button class="btn" data-sl="tr">Türkçe</button> <button class="btn" data-sl="en">English</button></span></div>
   <div class="setrow"><span id="sSndL"></span><button class="btn" id="sSnd"></button></div>
+  <div class="setrow" id="rowFM" hidden><span id="sFML"></span><span><input type="range" id="fmVol" min="0" max="100" style="width:110px;vertical-align:middle"> <button class="btn" id="sFM"></button></span></div>
   <div class="setrow"><span id="sHelpL"></span><button class="btn" id="sHelp"></button></div>
   <div class="setrow" id="rowRate"><span id="sRateL"></span><button class="btn gold" id="setRate"></button></div>
   <div class="setrow"><span id="sFeedL"></span><button class="btn" id="setFeed"></button></div>
@@ -233,12 +235,12 @@ const TX={
   bolReward:'Bölüm ödülü',finalWin:'1923. bölüm!',bolWin:'Bölüm tamam!',bolFail:'Olmadı',nextB:'Bölüm {n}',finish:'BİTİŞ',malakli:'Malaklı eşlik etti',
   fullT:'Tam Sürüm',fullText:'İlk 10 bölüm ücretsiz. Tam Sürüm ile yolun tamamı açılır:',fullList:['1923 bölümün hepsi, 10 sahne','Nemrut’tan Van Gölü’ne, Semerkant’tan Altaylar’a','Tek seferlik ödeme, reklam yok, abonelik yok'],
   fullBuy:'Tam Sürümü al',restore:'Satın alımları geri yükle',notNow:'Şimdi değil',noStore:'Satın alma bu cihazda kullanılamıyor',buying:'Ödeme ekranı açılıyor…',buyFail:'Satın alma tamamlanmadı',noPurchase:'Geri yüklenecek satın alım bulunamadı',fullOk:'Tam Sürüm açıldı. İyi yolculuklar!',
-  cTakT:'Takla',cTak:'Rampadan havalanınca GAZ’a basılı tut, araç geriye döner. Tam tur atınca bırak, tekerleklerin üstüne in.',
+  cFmT:'Mr. Anduv! FM',cFm:'Yolda müzik ister misin? Sağ üstteki FM’e dokun; basılı tutarsan sonraki şarkıya geçer.',cTakT:'Takla',cTak:'Rampadan havalanınca GAZ’a basılı tut, araç geriye döner. Tam tur atınca bırak, tekerleklerin üstüne in.',
   cMisT:'Görev',cMis:'Üstteki çubuk bölümün görevi. Doldurunca bölüm biter; ne kadar hızlı, o kadar yıldız.',
-  settings:'Ayarlar',language:'Dil',sound:'Ses',on:'Açık',off:'Kapalı',help:'Nasıl Oynanır',open:'Aç',rate:'★ Puan ver',rateL:'Oyunu beğendiysen',feed:'Bize yaz',feedL:'Görüş ve öneri',
+  fm:'Mr. Anduv! FM',fmVol:'Mr. Anduv! FM (radyo)',settings:'Ayarlar',language:'Dil',sound:'Ses',on:'Açık',off:'Kapalı',help:'Nasıl Oynanır',open:'Aç',rate:'★ Puan ver',rateL:'Oyunu beğendiysen',feed:'Bize yaz',feedL:'Görüş ve öneri',
   share:'Arkadaşına öner',shareRec:'Rekorunu paylaş',erase:'Verilerimi sil',eraseL:'Oyun verileri',eraseSure:'Emin misin? Tekrar dokun',erased:'Silindi',version:'Sürüm',resetTips:'Rehberi baştan göster',
   rateQ:'Yokuş Yolu hoşuna gitti mi? Bir puan bize çok yardımcı olur.',rateYes:'Puan ver',rateFeed:'Önerim var',later:'Sonra',copied:'Bağlantı kopyalandı',tipsReset:'Rehber yeniden gösterilecek',
-  shareText:'Yokuş Yolu: Keloğlan ile yerli klasiklerle Kapadokya’dan Issık Göl’e yokuş tırman! Rekorum: ',keys:'Klavye',
+  shareText:'Yokuş Yolu: Keloğlan ile klasik arabalarla Kapadokya’dan Issık Göl’e yokuş tırman! Rekorum: ',keys:'Klavye',
   cGasT:'Gaz ver',cGas:'Sağdaki GAZ pedalına basılı tut. Soldaki FREN durdurur, durunca geri gider.',
   cAirT:'Havada denge',cAir:'Havadayken GAZ aracı geriye, FREN öne yatırır. Dört teker üstüne in!',
   cFuelT:'Yakıt azalıyor',cFuel:'Yoldaki benzin bidonlarını topla, depo dolsun.',cChargeT:'Şarj azalıyor',cCharge:'Yoldaki yeşil şarj hücrelerini topla.',
@@ -259,9 +261,9 @@ const TX={
   bolReward:'Level reward',finalWin:'Level 1923!',bolWin:'Level complete!',bolFail:'Not this time',nextB:'Level {n}',finish:'FINISH',malakli:'A Malaklı ran along',
   fullT:'Full Version',fullText:'The first 10 levels are free. The Full Version opens the whole road:',fullList:['All 1923 levels across 10 stages','From Nemrut to Lake Van, from Samarkand to the Altai','One-time purchase, no ads, no subscription'],
   fullBuy:'Get the Full Version',restore:'Restore purchases',notNow:'Not now',noStore:'Purchases are not available on this device',buying:'Opening checkout…',buyFail:'Purchase not completed',noPurchase:'No purchase found to restore',fullOk:'Full Version unlocked. Enjoy the ride!',
-  cTakT:'Flip',cTak:'When you leave the ramp, hold GAS to rotate back. Let go after a full turn and land on your wheels.',
+  cFmT:'Mr. Anduv! FM',cFm:'Fancy some music on the road? Tap FM at the top right; hold it to skip to the next song.',cTakT:'Flip',cTak:'When you leave the ramp, hold GAS to rotate back. Let go after a full turn and land on your wheels.',
   cMisT:'Goal',cMis:'The bar at the top is the level’s goal. Fill it to finish; the faster, the more stars.',
-  settings:'Settings',language:'Language',sound:'Sound',on:'On',off:'Off',help:'How to Play',open:'Open',rate:'★ Rate',rateL:'If you enjoy the game',feed:'Write to us',feedL:'Feedback & ideas',
+  fm:'Mr. Anduv! FM',fmVol:'Mr. Anduv! FM (radio)',settings:'Settings',language:'Language',sound:'Sound',on:'On',off:'Off',help:'How to Play',open:'Open',rate:'★ Rate',rateL:'If you enjoy the game',feed:'Write to us',feedL:'Feedback & ideas',
   share:'Recommend to a friend',shareRec:'Share your record',erase:'Delete my data',eraseL:'Game data',eraseSure:'Sure? Tap again',erased:'Deleted',version:'Version',resetTips:'Show the guide again',
   rateQ:'Enjoying Yokuş Yolu? A rating helps us a lot.',rateYes:'Rate',rateFeed:'I have an idea',later:'Later',copied:'Link copied',tipsReset:'The guide will show again',
   shareText:'Yokuş Yolu: climb hills from Cappadocia to Issyk-Kul in classic Turkish cars with Keloğlan! My record: ',keys:'Keyboard',
@@ -270,10 +272,10 @@ const TX={
   cFuelT:'Fuel running low',cFuel:'Grab the fuel cans on the road to refill.',cChargeT:'Charge running low',cCharge:'Grab the green charge cells on the road.',
   cCoinT:'Akçe',cCoin:'Spend akçe in the garage to upgrade, and to unlock vehicles and stages.'}
 };
-const VERSION='1.0.2';
+const VERSION='1.0.3';
 const HELP={tr:[['1923 bölüm','Kapadokya’dan Altaylar’a 10 sahne, 1923 bölüm. Her bölümün bir görevi var: mesafe, akçe, takla, uçuş ya da bidonsuz yol. Hızlı bitir, üç yıldız al. İlk 10 bölüm ücretsiz; devamı Tam Sürüm ile.'],['Serbest sürüş','Açtığın sahnelerde görevsiz sür, rekorunu kır.'],['Gaz ve fren','Sağdaki GAZ pedalı ileri götürür. Soldaki FREN yavaşlatır, durunca geri vitese takar.'],['Havada denge','Havadayken GAZ aracı geriye, FREN öne yatırır. Tekerleklerin üstüne inmeye çalış.'],['Kafana dikkat','Keloğlan’ın başı, yani aracın tavanı yere değerse yolculuk biter.'],['Yakıt ve şarj','Yolda benzin bidonları var (Tagg T10 için yeşil şarj hücreleri). Bitmeden topla; yakıt biterse araç durur.'],['Akçe ve garaj','Akçeleri topla. Garajda motor, süspansiyon, lastik ve depoyu geliştir; yeni araç ve sahne aç.'],['Bonuslar','Havada tam tur takla ve uzun uçuşlar ekstra akçe kazandırır.'],['Hedef 1923 m','Her sahnenin hedefi 1923 metre. Ulaşınca 1923 akçe kazanırsın ve bir sonraki sahne açılır.']],
  en:[['1923 levels','10 stages and 1923 levels from Cappadocia to the Altai. Every level has a goal: distance, akçe, flips, airtime or a road without fuel cans. Finish fast for three stars. The first 10 levels are free; the rest come with the Full Version.'],['Free ride','Drive without a goal on stages you have opened and beat your record.'],['Gas and brake','The GAS pedal on the right drives you forward. BRAKE on the left slows you down and reverses once stopped.'],['Balance in the air','In the air, GAS tilts the car back and BRAKE tilts it forward. Try to land on your wheels.'],['Mind your head','If Keloğlan’s head, the car’s roof, touches the ground, the ride is over.'],['Fuel and charge','There are fuel cans on the road (green charge cells for the Tagg T10). Grab them before you run dry.'],['Akçe and garage','Collect akçe. Upgrade engine, suspension, tires and tank in the garage; unlock vehicles and stages.'],['Bonuses','Full flips in the air and long jumps earn extra akçe.'],['Goal 1923 m','Every stage’s goal is 1923 metres. Reach it to earn 1923 akçe and unlock the next stage.']]};
-const KEYS={tr:[['D / → / W / Boşluk','Gaz'],['A / ← / S','Fren / geri'],['P / Esc','Mola'],['Enter','Yola çık']],en:[['D / → / W / Space','Gas'],['A / ← / S','Brake / reverse'],['P / Esc','Pause'],['Enter','Hit the road']]};
+const KEYS={tr:[['D / → / W / Boşluk','Gaz'],['A / ← / S','Fren / geri'],['P / Esc','Mola'],['R / N','Radyo aç-kapa / sonraki şarkı'],['Enter','Yola çık']],en:[['D / → / W / Space','Gas'],['A / ← / S','Brake / reverse'],['P / Esc','Pause'],['R / N','Radio on-off / next song'],['Enter','Hit the road']]};
 let L='tr'; const T=k=>(TX[L]&&TX[L][k]!==undefined?TX[L][k]:(TX.tr[k]!==undefined?TX.tr[k]:k));
 
 /* ================= SAVE ================= */
@@ -970,7 +972,7 @@ function drawHUD(c,S){const g=game,C=g.car,u=Math.max(.75,Math.min(1.25,Math.min
  c.fillStyle=fg;rr(c,fx+26*u,fy+4*u,Math.max(2,fw*g.fuel),fh,4*u);c.fill();
  if(g.fuel<.2&&Math.sin(g.t*10)>0){c.fillStyle='#ff6b5b';c.font=`700 ${13*u}px Rubik`;c.fillText(C.def.fuel==='ev'?T('lowCharge'):T('lowFuel'),fx,fy+fh+26*u);}
  // coins
- c.save();c.textAlign='right';const cxr=W-120;c.font=`800 ${28*u}px "Barlow Condensed"`;c.fillStyle='#ffd967';c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=6;c.fillText(String(g.coinsRun),cxr-6,40*u);c.restore();
+ c.save();c.textAlign='right';const cxr=W-(window._fmVis?172:120);c.font=`800 ${28*u}px "Barlow Condensed"`;c.fillStyle='#ffd967';c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=6;c.fillText(String(g.coinsRun),cxr-6,40*u);c.restore();
  c.font=`800 ${28*u}px "Barlow Condensed"`;const tw=c.measureText(String(g.coinsRun)).width;
  drawCoin(c,cxr-6-tw-16*u,30*u,11*u,'',g.t);
  c.fillStyle='rgba(255,255,255,.75)';c.font=`600 ${12*u}px Rubik`;c.textAlign='right';c.fillText(Math.round(Math.hypot(C.vx,C.vy)/PXM*3.6)+' km/h',cxr-6,58*u);c.textAlign='left';
@@ -1054,12 +1056,12 @@ function renderMenu(){
   ct.appendChild(tbl);}
  if(_keep)setTimeout(()=>{ct.scrollTop=_keep.y;const w=ct.querySelector('.cards,.grid,.bgrid');if(w)w.scrollLeft=_keep.x;const ch=ct.querySelector('.chips');if(ch)ch.scrollLeft=_keep.cx;},0);
 }
-function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>e.style.display='none',2600);}
+function toast(t){if(window.MrAnduvFM){MrAnduvFM.kis(true);clearTimeout(toast._d);toast._d=setTimeout(()=>MrAnduvFM.kis(false),2900);}const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>e.style.display='none',2600);}
 
 let RUN={mode:'bolum',n:1};
 function startBolum(n){if(n>nextBolum())return;if(needFull(n)){openFull(n);return;}RUN={mode:'bolum',n};startRun();}
 function startFree(){RUN={mode:'serbest'};startRun();}
-function startRun(){audioInit();if(AC&&AC.state==='suspended')AC.resume();newGame();state='play';show(null);$('gasT').textContent=T('gas');$('brkT').textContent=T('brake');$('rot').textContent=T('rotate');lastT=performance.now();
+function startRun(){audioInit();window.MrAnduvFM&&MrAnduvFM.oyunBasladi();if(AC&&AC.state==='suspended')AC.resume();newGame();state='play';show(null);$('gasT').textContent=T('gas');$('brkT').textContent=T('brake');$('rot').textContent=T('rotate');lastT=performance.now();
  if(game.bol&&SAVE.tips.gas){if(game.bol.type==='takla'&&!SAVE.tips.takla)coach('takla');else coach('mission');}}
 function goNext(){const nx=nextBolum();if(nx>BOLUM_N){startFree();return;}startBolum(nx);}
 function endRun(){const g=game;engineSet(false,0,0);
@@ -1082,14 +1084,14 @@ function endRun(){const g=game;engineSet(false,0,0);
  maybeAskRate(win&&b&&b.n>=5&&(stars===3||b.k===b.cnt));}
 
 function setLang(l){L=l;SAVE.lang=l;save();document.documentElement.lang=l;$('pH').textContent=T('paused');$('pRes').textContent=T('resume');$('pRetry').textContent=T('retry');$('pMenu').textContent=T('menu');$('pHelp').textContent=T('help');}
-document.querySelectorAll('#lang .btn').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);audioInit();state='menu';show('menu');renderMenu();});
+document.querySelectorAll('#lang .btn').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);audioInit();state='menu';show('menu');renderMenu();window.MrAnduvFM&&MrAnduvFM.acilis();});
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{tab=t.dataset.t;renderMenu();});
 $('goBtn').onclick=()=>{if(tab==='stage')startFree();else goNext();};
-const sndT=()=>{SAVE.muted=!SAVE.muted;save();$('mSnd').textContent=$('hSnd').textContent=SAVE.muted?'🔇':'🔊';};$('mSnd').onclick=sndT;$('hSnd').onclick=sndT;
+const sndT=()=>{SAVE.muted=!SAVE.muted;save();window.MrAnduvFM&&MrAnduvFM.sustur(SAVE.muted);$('mSnd').textContent=$('hSnd').textContent=SAVE.muted?'🔇':'🔊';};$('mSnd').onclick=sndT;$('hSnd').onclick=sndT;
 $('hPause').onclick=()=>{if(state==='play'){state='paused';engineSet(false,0,0);show('pause');}};
 $('pRes').onclick=()=>{state='play';show(null);lastT=performance.now();};
 $('pRetry').onclick=startRun;$('oRetry').onclick=startRun;$('oNext').onclick=goNext;
-const toMenu=()=>{engineSet(false,0,0);state='menu';bolStage=null;show('menu');renderMenu();};$('pMenu').onclick=toMenu;$('oMenu').onclick=toMenu;
+const toMenu=()=>{engineSet(false,0,0);window.MrAnduvFM&&(MrAnduvFM.oyunBitti(),MrAnduvFM.acilis());state='menu';bolStage=null;show('menu');renderMenu();};$('pMenu').onclick=toMenu;$('oMenu').onclick=toMenu;
 
 /* ================= TAM SÜRÜM (ilk 10 bölüm ücretsiz; devamı tek seferlik 1,99 $) ================= */
 const FREE_LIMIT=10;
@@ -1126,7 +1128,7 @@ const CAP=()=>!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Cap
 const PLAT=()=>{try{return window.Capacitor?window.Capacitor.getPlatform():'web';}catch(e){return 'web';}};
 const STORE_URL=()=>PLAT()==='android'?'https://play.google.com/store/apps/details?id=com.anduv.yokusyolu':'https://apps.apple.com/app/id6836515355';
 let coachCur=null,coachT=0;
-function coach(k){if(!game||SAVE.tips[k]||coachCur)return;const map={gas:['cGasT','cGas'],air:['cAirT','cAir'],fuel:game.car.def.fuel==='ev'?['cChargeT','cCharge']:['cFuelT','cFuel'],coin:['cCoinT','cCoin'],mission:['cMisT','cMis'],takla:['cTakT','cTak']};const m=map[k];if(!m)return;
+function coach(k){if(!game||SAVE.tips[k]||coachCur)return;const map={gas:['cGasT','cGas'],air:['cAirT','cAir'],fuel:game.car.def.fuel==='ev'?['cChargeT','cCharge']:['cFuelT','cFuel'],coin:['cCoinT','cCoin'],mission:['cMisT','cMis'],takla:['cTakT','cTak'],fm:['cFmT','cFm']};const m=map[k];if(!m)return;
  coachCur=k;coachT=k==='gas'?999:4;const e=$('coach');e.innerHTML='<b>'+T(m[0])+'</b>'+T(m[1]);e.style.display='block';if(k==='air')game.slow=1.4;if(k!=='gas'){SAVE.tips[k]=1;save();}}
 function coachHide(){coachCur=null;const e=document.getElementById('coach');if(e)e.style.display='none';}
 function coachTick(dt){const g=game;if(!g)return;
@@ -1134,10 +1136,11 @@ function coachTick(dt){const g=game;if(!g)return;
  if(coachCur==='gas'&&input.gas&&g.dist>8){SAVE.tips.gas=1;save();coachHide();}
  if(g.air>.45&&!g.crashed)coach('air');
  if(g.fuel<.4&&g.fuel>0)coach('fuel');
+ if(g.dist>350&&SAVE.tips.gas&&!g.crashed&&window.MrAnduvFM&&MrAnduvFM.hazir()&&!MrAnduvFM.durum().acik)coach('fm');
  if(coachCur&&coachCur!=='gas'){coachT-=dt;if(coachT<=0)coachHide();}
  if(g.crashed&&coachCur)coachHide();}
 function openUrl(u){try{const w=window.open(u,'_blank');if(!w)location.href=u;}catch(e){location.href=u;}}
-async function shareGame(rec){const text=rec?T('shareText')+Math.floor(rec)+' m':(L==='tr'?'Yokuş Yolu: Keloğlan ile yerli klasiklerle yokuş tırman!':'Yokuş Yolu: climb hills with Keloğlan in classic Turkish cars!');const url=STORE_URL();
+async function shareGame(rec){const text=rec?T('shareText')+Math.floor(rec)+' m':(L==='tr'?'Yokuş Yolu: Keloğlan ile klasik arabalarla yokuş tırman!':'Yokuş Yolu: climb hills with Keloğlan in classic cars!');const url=STORE_URL();
  const P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Share;
  try{if(P&&CAP()){await P.share({title:'Yokuş Yolu',text,url,dialogTitle:'Yokuş Yolu'});return;}if(navigator.share){await navigator.share({title:'Yokuş Yolu',text,url});return;}}catch(e){if(e&&e.name==='AbortError')return;}
  try{await navigator.clipboard.writeText(text+' '+url);toast(T('copied'));}catch(e){toast(url);}}
@@ -1154,8 +1157,18 @@ let eraseArm=0;
 function eraseData(){if(!eraseArm){eraseArm=1;setTimeout(()=>{eraseArm=0;$('setErase').textContent=T('erase');},4000);return false;}
  try{localStorage.removeItem(SKEY);}catch(e){}SAVE={lang:null,coins:0,stages:{kapadokya:1},cars:{devran:1},upg:{},best:{},sel:{stage:'kapadokya',car:'devran'},muted:false,tips:{},rateAsks:0,rated:0,done:{},full:0};eraseArm=0;return true;}
 let backTo='menu';
+
+/* Mr. Anduv! FM (Gelişim Defteri G92): menüde açılış teması, yolda radyo. FM'e dokun aç/kapat, basılı tut sonraki şarkı; klavye R/N */
+function fmSet(){const F=window.MrAnduvFM;if(!F)return;$('rowFM').hidden=!F.hazir();$('sFML').textContent=T('fmVol');const d=F.durum();$('sFM').textContent=d.acik?T('on'):T('off');$('fmVol').value=Math.round(d.vol*100);}
+(function(){const F=window.MrAnduvFM;if(!F)return;let tk=null,lp=null,lpF=false;
+ F.kur({taban:'muzik/',dil:SAVE.lang||'tr',ekran:d=>{$('hFM').hidden=!d.var;window._fmVis=!!d.var;$('hFM').classList.toggle('onair',d.acik&&d.mod==='radyo');if(d.mod==='radyo'&&d.ad){const e=$('fmTk');e.textContent='♫︎ '+T('fm')+' · '+d.ad;e.style.opacity=1;clearTimeout(tk);tk=setTimeout(()=>e.style.opacity=0,4500);}}}).then(()=>{F.sustur(!!SAVE.muted);if(state==='menu')F.acilis();});
+ $('hFM').addEventListener('click',e=>{e.stopPropagation();if(lpF){lpF=false;return;}const on=F.degistir();if(!on)toast(T('fm')+': '+T('off'));});
+ $('hFM').addEventListener('pointerdown',()=>{lp=setTimeout(()=>{lp=null;lpF=true;F.sonraki();},550);});$('hFM').addEventListener('pointerup',()=>{if(lp)clearTimeout(lp);});
+ $('sFM').onclick=()=>{F.degistir();fmSet();};$('fmVol').oninput=e=>F.ses(e.target.value/100);
+ addEventListener('keydown',e=>{if(state!=='play'&&state!=='paused')return;if(e.code==='KeyR')F.degistir();if(e.code==='KeyN')F.sonraki();});
+})();
 function openSettings(){backTo=state==='paused'?'pause':'menu';fillSettings();show('setp');}
-function fillSettings(){$('sH').textContent=T('settings');$('sLangL').textContent=T('language');$('sSndL').textContent=T('sound');$('sSnd').textContent=SAVE.muted?T('off'):T('on');
+function fillSettings(){$('sH').textContent=T('settings');$('sLangL').textContent=T('language');$('sSndL').textContent=T('sound');$('sSnd').textContent=SAVE.muted?T('off'):T('on');fmSet();
  $('sHelpL').textContent=T('help');$('sHelp').textContent=T('open');$('sRateL').textContent=T('rateL');$('setRate').textContent=T('rate');$('sFeedL').textContent=T('feedL');$('setFeed').textContent=T('feed');
  $('sShareL').textContent=T('share');$('sShare').textContent=T('open');$('sEraseL').textContent=T('eraseL');$('setErase').textContent=T('erase');$('sVer').textContent=T('version')+' '+VERSION;
  $('rowRate').style.display=CAP()?'flex':'none';$('sFullL').textContent=T('fullT');$('setBuy').textContent=T('fullBuy');$('setRestore').textContent=T('restore');drawFullChip();document.querySelectorAll('[data-sl]').forEach(b=>b.classList.toggle('gold',b.dataset.sl===L));}
