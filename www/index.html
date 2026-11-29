@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js"></script><script src="titresim.js"></script><script src="muzik/mranduv-fm.js"></script>
+<head><script src="ses-kurtarici.js"></script><script src="titresim.js"></script><script src="oyun-kolu.js"></script><script src="muzik/mranduv-fm.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Yokuş Yolu</title>
@@ -275,7 +275,7 @@ const TX={
 const VERSION='1.0.3';
 const HELP={tr:[['1923 bölüm','Kapadokya’dan Altaylar’a 10 sahne, 1923 bölüm. Her bölümün bir görevi var: mesafe, akçe, takla, uçuş ya da bidonsuz yol. Hızlı bitir, üç yıldız al. İlk 10 bölüm ücretsiz; devamı Tam Sürüm ile.'],['Serbest sürüş','Açtığın sahnelerde görevsiz sür, rekorunu kır.'],['Gaz ve fren','Sağdaki GAZ pedalı ileri götürür. Soldaki FREN yavaşlatır, durunca geri vitese takar.'],['Havada denge','Havadayken GAZ aracı geriye, FREN öne yatırır. Tekerleklerin üstüne inmeye çalış.'],['Kafana dikkat','Keloğlan’ın başı, yani aracın tavanı yere değerse yolculuk biter.'],['Yakıt ve şarj','Yolda benzin bidonları var (Tagg T10 için yeşil şarj hücreleri). Bitmeden topla; yakıt biterse araç durur.'],['Akçe ve garaj','Akçeleri topla. Garajda motor, süspansiyon, lastik ve depoyu geliştir; yeni araç ve sahne aç.'],['Bonuslar','Havada tam tur takla ve uzun uçuşlar ekstra akçe kazandırır.'],['Hedef 1923 m','Her sahnenin hedefi 1923 metre. Ulaşınca 1923 akçe kazanırsın ve bir sonraki sahne açılır.']],
  en:[['1923 levels','10 stages and 1923 levels from Cappadocia to the Altai. Every level has a goal: distance, akçe, flips, airtime or a road without fuel cans. Finish fast for three stars. The first 10 levels are free; the rest come with the Full Version.'],['Free ride','Drive without a goal on stages you have opened and beat your record.'],['Gas and brake','The GAS pedal on the right drives you forward. BRAKE on the left slows you down and reverses once stopped.'],['Balance in the air','In the air, GAS tilts the car back and BRAKE tilts it forward. Try to land on your wheels.'],['Mind your head','If Keloğlan’s head, the car’s roof, touches the ground, the ride is over.'],['Fuel and charge','There are fuel cans on the road (green charge cells for the Tagg T10). Grab them before you run dry.'],['Akçe and garage','Collect akçe. Upgrade engine, suspension, tires and tank in the garage; unlock vehicles and stages.'],['Bonuses','Full flips in the air and long jumps earn extra akçe.'],['Goal 1923 m','Every stage’s goal is 1923 metres. Reach it to earn 1923 akçe and unlock the next stage.']]};
-const KEYS={tr:[['D / → / W / Boşluk','Gaz'],['A / ← / S','Fren / geri'],['P / Esc','Mola'],['R / N','Radyo aç-kapa / sonraki şarkı'],['Enter','Yola çık']],en:[['D / → / W / Space','Gas'],['A / ← / S','Brake / reverse'],['P / Esc','Pause'],['R / N','Radio on-off / next song'],['Enter','Hit the road']]};
+const KEYS={tr:[['D / → / W / Boşluk','Gaz'],['A / ← / S','Fren / geri'],['P / Esc','Mola'],['R / N','Radyo aç-kapa / sonraki şarkı'],['Enter','Yola çık'],['Oyun kolu','RT / A / sağ: gaz · LT / sol: fren · Start: mola · menüde yön + A, B geri']],en:[['D / → / W / Space','Gas'],['A / ← / S','Brake / reverse'],['P / Esc','Pause'],['R / N','Radio on-off / next song'],['Enter','Hit the road'],['Controller','RT / A / right: gas · LT / left: brake · Start: pause · menus: d-pad + A, B back']]};
 let L='tr'; const T=k=>(TX[L]&&TX[L][k]!==undefined?TX[L][k]:(TX.tr[k]!==undefined?TX.tr[k]:k));
 
 /* ================= SAVE ================= */
@@ -1121,6 +1121,8 @@ function pedal(id,key){const el=$(id);const on=e=>{e.preventDefault();input[key]
 pedal('gas','gas');pedal('brk','brake');
 addEventListener('keydown',e=>{if(['ArrowRight','KeyD','ArrowUp','KeyW','Space'].includes(e.code)){input.gas=1;if(state==='play')e.preventDefault();}if(['ArrowLeft','KeyA','ArrowDown','KeyS'].includes(e.code))input.brake=1;if(e.code==='Escape'||e.code==='KeyP'){if(state==='play')$('hPause').onclick();else if(state==='paused')$('pRes').onclick();}if(e.code==='Enter'){if(state==='menu')$('goBtn').onclick();else if(state==='over'){if(!$('oNext').hidden)goNext();else startRun();}}});
 addEventListener('keyup',e=>{if(['ArrowRight','KeyD','ArrowUp','KeyW','Space'].includes(e.code))input.gas=0;if(['ArrowLeft','KeyA','ArrowDown','KeyS'].includes(e.code))input.brake=0;});
+/* Oyun kolu (G111): kol klavye tuşlarına çevrilir. RT/A gaz, LT fren, Start mola; menüde yön + A, B geri */
+if(window.OyunKolu)OyunKolu.kur({esle:{a:'Space',b:'ArrowLeft',x:'Space',y:'KeyN',lb:'KeyR',rb:'KeyN',lt:'ArrowLeft',rt:'ArrowRight',geri:'KeyR',baslat:'KeyP'},menu:()=>state!=='play',geriMenu:()=>{if(state==='paused'){$('pRes').onclick();return true}return false},dil:()=>{try{return SAVE.lang||'tr'}catch(e){return'tr'}}});
 addEventListener('blur',()=>{input.gas=input.brake=0;});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')$('hPause').onclick();});
 
