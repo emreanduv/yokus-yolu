@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js"></script><script src="muzik/mranduv-fm.js"></script>
+<head><script src="ses-kurtarici.js"></script><script src="titresim.js"></script><script src="muzik/mranduv-fm.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Yokuş Yolu</title>
@@ -1081,7 +1081,7 @@ function endRun(){const g=game;engineSet(false,0,0);
  $('oRetry').textContent=T('retry');$('oRetry').className=canNext?'btn':'btn go';$('oMenu').textContent=T('menu');$('oShare').textContent=T('shareRec');show('over');
  if(b&&win&&b.k===b.cnt&&b.s<STAGES.length-1)setTimeout(()=>toast(T('unlockedNext')+STAGES[b.s+1].name[L]),600);
  if(b&&win&&b.n===FREE_LIMIT&&needFull(FREE_LIMIT+1))setTimeout(()=>openFull(FREE_LIMIT+1),900);
- if(win&&window.BildirimOrtak)BildirimOrtak.basari();
+ if(win&&window.BildirimOrtak)(BildirimOrtak.basari(), window.Titresim && Titresim.basari());
  maybeAskRate(win&&b&&b.n>=5&&(stars===3||b.k===b.cnt));}
 
 function setLang(l){L=l;SAVE.lang=l;save();document.documentElement.lang=l;$('pH').textContent=T('paused');$('pRes').textContent=T('resume');$('pRetry').textContent=T('retry');$('pMenu').textContent=T('menu');$('pHelp').textContent=T('help');}
