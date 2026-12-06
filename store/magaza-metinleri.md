@@ -5,7 +5,7 @@
 | Ad (her mağazada aynı) | Yokuş Yolu |
 | Bundle ID / paket | `com.anduv.yokusyolu` |
 | SKU | `yokus-yolu` |
-| Fiyat | Mağazada ücretsiz; ilk 10 bölüm açık. Uygulama içi tek seferlik **Tam Sürüm 1,99 $** (`com.anduv.yokusyolu.tamsurum`, iOS non-consumable / Play tek seferlik ürün) bölüm 11–1923'ü açar |
+| Fiyat | 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm); ilk 10 bölüm açık. Uygulama içi tek seferlik **Tam Sürüm 1,99 $** (`com.anduv.yokusyolu.tamsurum`, iOS non-consumable / Play tek seferlik ürün) bölüm 11–1923'ü açar |
 | Kategori | App Store: Oyunlar → Yarış (ikincil: Arcade) · Play: Oyun → Yarış |
 | Yaş | App Store 4+ · Play: IARC anketi "şiddet yok" → PEGI 3 / ESRB Everyone |
 | Gizlilik | Veri toplanmıyor (App Store "Data Not Collected", Play Veri güvenliği: veri toplanmıyor/paylaşılmıyor) |
@@ -21,7 +21,7 @@
 **Görseller:** simge `play-icon-512.png`, özellik görseli `play-feature-1024x500.png`, telefon ekran görüntüleri `screenshots/{tr,en}/play/*.png` (1920×1080).
 
 ## App Store inceleme notu (App Review Information → Notes)
-Yokuş Yolu is a single-player, offline hill climbing game. No account or login is needed; there are no ads, no in-app purchases and no data collection. On first launch the game asks for the language (Turkish/English). Tap "Yola çık / Hit the road" and hold the right pedal (GAS); the left pedal is BRAKE. All stages and vehicles can also be unlocked with in-game coins (akçe) earned by playing; no real money is involved inside the app. Settings (gear icon) contains How to Play, Rate, Feedback (opens mail), Recommend to a friend and Delete my data.
+Yokuş Yolu is a single-player, offline hill climbing game. No account or login is needed; there are no ads and no data collection. The game is a free download; the first part is open, and a one-time in-app purchase (Full Version, $1.99, non-consumable) unlocks the rest and can be restored from Settings ("Restore purchase"). On first launch the game asks for the language (Turkish/English). Tap "Yola çık / Hit the road" and hold the right pedal (GAS); the left pedal is BRAKE. All stages and vehicles can also be unlocked with in-game coins (akçe) earned by playing; no real money is involved inside the app. Settings (gear icon) contains How to Play, Rate, Feedback (opens mail), Recommend to a friend and Delete my data.
 
 ## İçerik derecelendirme anketi cevapları
 Şiddet: yok (araç devrilince "kafa vurdu" yazısıyla sefer biter; kan/yaralanma gösterilmez) · Korku: yok · Kumar: yok (akçe yalnız oyun içi, gerçek parayla alınmaz) · Kullanıcı etkileşimi/sohbet: yok · Konum: yok · Dijital satın alım: yok.
