@@ -27,3 +27,4 @@ BildirimOrtak.kur({
   kayitAnahtari: /^yokusyolu_v1$/,
   renk: { zemin: '#1b1d22', yazi: '#f4f1ea', vurgu: '#f0b43a' }
 });
+if (window.Vitrin) /* Vitrin (P06): Diğer oyunlarımız */ Vitrin.kur({ urun: 'yokusyolu', dil: () => document.documentElement.lang === 'en' ? 'en' : 'tr', ayarSatiri: '#sShare', renk: { zemin: '#1b1d22', yazi: '#f4f1ea', vurgu: '#f0b43a' } });
