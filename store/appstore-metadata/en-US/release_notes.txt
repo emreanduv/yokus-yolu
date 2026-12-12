@@ -1,1 +1,6 @@
-New: Mr. Anduv! FM. An opening theme on the main menu and a radio on the road: tap FM at the top right to switch it on or off, hold it for the next song. 12 songs offline, all 123 online.
+1.0.5:
+- Real engine sound: it changes with the revs; electric cars keep their own sound.
+- Ambient sound: birds in the countryside; new sounds when collecting coins and crashing.
+- More realistic terrain: soil layers and pebbles in the hillside cross-section.
+- "Skip guide" on tip cards.
+- Small fixes and improvements.

@@ -1,1 +1,6 @@
-Yeni: Mr. Anduv! FM. Ana menüde açılış teması, yolda radyo: sağ üstteki FM’e dokun aç-kapa, basılı tut sonraki şarkı. 12 şarkı internetsiz, internet varken 123 şarkının hepsi.
+1.0.5:
+- Gerçek motor sesi: araç devirlendikçe sesi değişir; elektrikli araçlar kendi sesiyle.
+- Ortam sesi: kırda kuşlar; akçe toplarken ve çarpışmada yeni sesler.
+- Arazi daha gerçekçi: yamaç kesitinde toprak katmanları ve çakıllar.
+- İpucu kartında "Rehberi atla".
+- Küçük düzeltmeler ve iyileştirmeler.
