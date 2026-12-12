@@ -23,7 +23,8 @@ Görseller: `store/screenshots/{tr,en}/{iphone69,ipad13,play}` (`python3 araclar
 - Derleme tetikleri: `store/TETIK-IOS` (iOS derle), `store/DERLEME` (beklenen derleme no; TestFlight'a aç), `store/TETIK-APPSTORE` (metin, görsel, fiyat, IAP, derleme seçimi)
 - [x] Play Console: uygulama açıldı (com.anduv.yokusyolu, "Yokuş Yolu: Hill Climb Cars"), uygulama içeriği beyanları, IARC (PEGI 3 / ESRB Everyone), mağaza girişi TR+EN, Tam Sürüm ürünü (com.anduv.yokusyolu.tamsurum, 1,99 $, etkin), dahili test "Mr. Anduv! Testçiler", kapalı test Alpha: testers-community@googlegroups.com, 178 ülke, sürüm 2 (1.0.4) (12 Ara 2026)
 - [x] Play kapalı test incelemeye gönderildi (12 Ara 2026, Emre onayıyla)
-- [ ] Google onayı → 12+ testçi, 14 gün → üretim başvurusu
+- [ ] Google onayı
+- [x] Testers Community: 1 Starter kredisi bağlandı (12 Ara 2026, 15 testçi, 16 gün; kalan kredi 4) → 12+ testçi, 14 gün → üretim başvurusu
 - [ ] Not: Android derlemesi CI'da imzasız (ANDROID_KEYSTORE_B64 sırrı yok); yerelde imzalanıp builds dalına konuyor
 - [ ] TestFlight + Play kapalı test → cihazda doğrulama → incelemeye gönder
 - [ ] Steam (Electron) ve Meta Horizon (WebXR/Quest) paketleri
