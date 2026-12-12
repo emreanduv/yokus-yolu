@@ -272,7 +272,7 @@ const TX={
   cFuelT:'Fuel running low',cFuel:'Grab the fuel cans on the road to refill.',cChargeT:'Charge running low',cCharge:'Grab the green charge cells on the road.',
   cCoinT:'Akçe',cCoin:'Spend akçe in the garage to upgrade, and to unlock vehicles and stages.'}
 };
-const VERSION='1.0.3';
+const VERSION='1.0.5';
 const HELP={tr:[['1923 bölüm','Kapadokya’dan Altaylar’a 10 sahne, 1923 bölüm. Her bölümün bir görevi var: mesafe, akçe, takla, uçuş ya da bidonsuz yol. Hızlı bitir, üç yıldız al. İlk 10 bölüm ücretsiz; devamı Tam Sürüm ile.'],['Serbest sürüş','Açtığın sahnelerde görevsiz sür, rekorunu kır.'],['Gaz ve fren','Sağdaki GAZ pedalı ileri götürür. Soldaki FREN yavaşlatır, durunca geri vitese takar.'],['Havada denge','Havadayken GAZ aracı geriye, FREN öne yatırır. Tekerleklerin üstüne inmeye çalış.'],['Kafana dikkat','Keloğlan’ın başı, yani aracın tavanı yere değerse yolculuk biter.'],['Yakıt ve şarj','Yolda benzin bidonları var (Tagg T10 için yeşil şarj hücreleri). Bitmeden topla; yakıt biterse araç durur.'],['Akçe ve garaj','Akçeleri topla. Garajda motor, süspansiyon, lastik ve depoyu geliştir; yeni araç ve sahne aç.'],['Bonuslar','Havada tam tur takla ve uzun uçuşlar ekstra akçe kazandırır.'],['Hedef 1923 m','Her sahnenin hedefi 1923 metre. Ulaşınca 1923 akçe kazanırsın ve bir sonraki sahne açılır.']],
  en:[['1923 levels','10 stages and 1923 levels from Cappadocia to the Altai. Every level has a goal: distance, akçe, flips, airtime or a road without fuel cans. Finish fast for three stars. The first 10 levels are free; the rest come with the Full Version.'],['Free ride','Drive without a goal on stages you have opened and beat your record.'],['Gas and brake','The GAS pedal on the right drives you forward. BRAKE on the left slows you down and reverses once stopped.'],['Balance in the air','In the air, GAS tilts the car back and BRAKE tilts it forward. Try to land on your wheels.'],['Mind your head','If Keloğlan’s head, the car’s roof, touches the ground, the ride is over.'],['Fuel and charge','There are fuel cans on the road (green charge cells for the Tagg T10). Grab them before you run dry.'],['Akçe and garage','Collect akçe. Upgrade engine, suspension, tires and tank in the garage; unlock vehicles and stages.'],['Bonuses','Full flips in the air and long jumps earn extra akçe.'],['Goal 1923 m','Every stage’s goal is 1923 metres. Reach it to earn 1923 akçe and unlock the next stage.']]};
 const KEYS={tr:[['D / → / W / Boşluk','Gaz'],['A / ← / S','Fren / geri'],['P / Esc','Mola'],['R / N','Radyo aç-kapa / sonraki şarkı'],['Enter','Yola çık'],['Oyun kolu','RT / A / sağ: gaz · LT / sol: fren · Start: mola · menüde yön + A, B geri']],en:[['D / → / W / Space','Gas'],['A / ← / S','Brake / reverse'],['P / Esc','Pause'],['R / N','Radio on-off / next song'],['Enter','Hit the road'],['Controller','RT / A / right: gas · LT / left: brake · Start: pause · menus: d-pad + A, B back']]};
@@ -749,11 +749,19 @@ const RIMS={marat:['#f6f7f8','#a9b0b7','#d6dbe0'],egga:['#d7dce1','#4d555d','#a9
 
 /* ================= AUDIO ================= */
 let AC=null,eng=null;
-function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();const o1=AC.createOscillator(),o2=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o1.type='sawtooth';o2.type='square';f.type='lowpass';f.frequency.value=600;g.gain.value=0;o1.connect(f);o2.connect(f);f.connect(g);g.connect(AC.destination);o1.start();o2.start();eng={o1,o2,f,g};}catch(e){AC=null;}}
-function engineSet(on,rpm,gas,ev){if(!eng)return;const t=AC.currentTime;const mute=SAVE.muted||!on;
+function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();const o1=AC.createOscillator(),o2=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o1.type='sawtooth';o2.type='square';f.type='lowpass';f.frequency.value=600;g.gain.value=0;o1.connect(f);o2.connect(f);f.connect(g);g.connect(AC.destination);o1.start();o2.start();eng={o1,o2,f,g};
+ /* G127 (12 Ara 2026): gerçek motor kaydı (CC0, sesler/LISANSLAR-SES.md), devirle perdesi değişir; yüklenmezse sentez motor kalır. EV'de sentez uğultu kalır. */
+ fetch('sesler/motor.ses').then(r=>{if(!r.ok&&r.status!==0)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>{const p=AC.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(buf=>{const src=AC.createBufferSource(),mg=AC.createGain();src.buffer=buf;src.loop=true;mg.gain.value=0;src.connect(mg);mg.connect(AC.destination);src.start();eng.s={src,g:mg}}).catch(()=>{});
+}catch(e){AC=null;}}
+function engineSet(on,rpm,gas,ev){if(!eng)return;const t=AC.currentTime;const mute=SAVE.muted||!on;if(eng.s&&(ev||mute))eng.s.g.gain.setTargetAtTime(0,t,.06);
  if(ev){eng.o1.type='sine';eng.o2.type='sine';eng.o1.frequency.setTargetAtTime(260+rpm*820,t,.05);eng.o2.frequency.setTargetAtTime(262+rpm*826,t,.05);eng.f.frequency.setTargetAtTime(2200,t,.1);eng.g.gain.setTargetAtTime(mute?0:.012+.02*gas,t,.06);}
+ else if(eng.s&&!mute){const ss=eng.s;ss.src.playbackRate.setTargetAtTime(.72+rpm*1.05+gas*.08,t,.05);ss.g.gain.setTargetAtTime(.22+.3*gas,t,.06);eng.g.gain.setTargetAtTime(0,t,.06);}
  else{eng.o1.type='sawtooth';eng.o2.type='square';eng.o1.frequency.setTargetAtTime(38+rpm*95+gas*10,t,.05);eng.o2.frequency.setTargetAtTime(19+rpm*48+gas*5,t,.05);eng.f.frequency.setTargetAtTime(380+rpm*900+gas*300,t,.08);eng.g.gain.setTargetAtTime(mute?0:.035+.05*gas,t,.06);}}
 function blip(f1,f2,d,type,vol){if(!AC||SAVE.muted)return;try{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);}catch(e){}}
+/* kısa gerçek kayıtlar (CC0): akçe ve çarpma; yüklenmediyse sentez çalar */
+const KAYIT={},KSIRA={};function kayitYukle(ad){if(!AC||KAYIT[ad])return;KAYIT[ad]=1;fetch('sesler/'+ad+'.ses').then(r=>{if(!r.ok&&r.status!==0)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>{const p=AC.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(buf=>{KAYIT[ad]=buf}).catch(()=>{delete KAYIT[ad]})}
+function kayit(adlar,vol){if(!AC||SAVE.muted)return true;const i=(KSIRA[adlar[0]]=((KSIRA[adlar[0]]||0)+1)%adlar.length);const ad=adlar[i];const b=KAYIT[ad];if(!b||b===1){adlar.forEach(kayitYukle);return false}
+ try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=.94+Math.random()*.12;g.gain.value=vol;s.connect(g);g.connect(AC.destination);s.start()}catch(e){}return true}
 function noise(d,vol){if(!AC||SAVE.muted)return;try{const n=AC.sampleRate*d,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=vol||.25;s.buffer=b;s.connect(g);g.connect(AC.destination);s.start();}catch(e){}}
 
 /* ================= 1923 BÖLÜM ================= */
@@ -837,12 +845,12 @@ function step(dt){
    w.vx-=tx*j/w.m;w.vy-=ty*j/w.m;w.s+=2*j/(w.m*w.r);w.ground=1;w.slip=Math.abs(slip);w.nx=q.nx;w.ny=q.ny;}}
  const ca2=Math.cos(C.a),sa2=Math.sin(C.a);let hullHit=0;
  for(const h of C.def.hull){const rx=ca2*h[0]-sa2*h[1],ry=sa2*h[0]+ca2*h[1],px=C.x+rx,py=C.y+ry;const ty=ter.y(px);
-  if(py<ty+2){hullHit=1;if(h[2]&&!g.crashed){g.crashed=1;g.crashT=0;g.reason='rHead';noise(.35,.3);blip(300,60,.4,'sawtooth',.1);g.shake=10;}
+  if(py<ty+2){hullHit=1;if(h[2]&&!g.crashed){g.crashed=1;g.crashT=0;g.reason='rHead';(kayit(['carpma1','carpma2','vurus1'],.6)||noise(.35,.3));blip(300,60,.4,'sawtooth',.1);g.shake=10;}
    const [nx,ny]=ter.normal(px),pen=(ty+2-py)*ny;const vPx=C.vx-C.w*ry,vPy=C.vy+C.w*rx,vn=vPx*nx+vPy*ny;
    if(vn<0){const rn_=rx*ny-ry*nx,eff=1/C.m+rn_*rn_/C.I,j=-1.15*vn/eff;C.vx+=nx*j/C.m;C.vy+=ny*j/C.m;C.w+=rn_*j/C.I;
     const tx=ny,ty2=-nx,vt=vPx*tx+vPy*ty2,rt=rx*ty2-ry*tx,et=1/C.m+rt*rt/C.I;let jt=-vt/et;jt=clamp(jt,-.5*j,.5*j);C.vx+=tx*jt/C.m;C.vy+=ty2*jt/C.m;C.w+=rt*jt/C.I;}
    C.x+=nx*pen*.8;C.y+=ny*pen*.8;}}
- if(C.def.id==='toprak'||true){const hx=C.x+ca2*C.head[0]-sa2*C.head[1],hy=C.y+sa2*C.head[0]+ca2*C.head[1];if(!g.crashed&&C.id==='toprak'&&ter.closest(hx,hy).d<11){g.crashed=1;g.reason='rHead';noise(.35,.3);g.shake=10;}}
+ if(C.def.id==='toprak'||true){const hx=C.x+ca2*C.head[0]-sa2*C.head[1],hy=C.y+sa2*C.head[0]+ca2*C.head[1];if(!g.crashed&&C.id==='toprak'&&ter.closest(hx,hy).d<11){g.crashed=1;g.reason='rHead';(kayit(['carpma1','carpma2','vurus1'],.6)||noise(.35,.3));g.shake=10;}}
  return {anyG,hullHit,gas};
 }
 
@@ -870,7 +878,7 @@ function update(fdt){
   if(d.run>0){d.run-=fdt;d.x+=Math.min(Math.max(C.vx*.95,0),560)*fdt;}}
  // pickups
  const near=(x,y,r)=>Math.hypot(C.x-x,C.y-y)<r||C.wheels.some(w=>Math.hypot(w.x-x,w.y-y)<r*.75);
- for(const co of g.coins){if(co.got||Math.abs(co.x-C.x)>160)continue;const cy=g.ter.y(co.x)+(co.big?70:46);if(near(co.x,cy,co.big?70:52)){co.got=1;coach('coin');g.coinsRun+=co.v;g.coinsCol+=co.v;blip(co.v>=100?1300:1000,co.v>=100?2200:1700,.09,'square',.035);for(let i=0;i<6;i++)g.parts.push({x:co.x,y:cy,vx:(Math.random()-.5)*200,vy:Math.random()*200,life:.5,max:.5,s:3,col:'#ffe27a',k:'sp'});}}
+ for(const co of g.coins){if(co.got||Math.abs(co.x-C.x)>160)continue;const cy=g.ter.y(co.x)+(co.big?70:46);if(near(co.x,cy,co.big?70:52)){co.got=1;coach('coin');g.coinsRun+=co.v;g.coinsCol+=co.v;(kayit(['akce1','akce2'],co.v>=100?.5:.35)||blip(co.v>=100?1300:1000,co.v>=100?2200:1700,.09,'square',.035));for(let i=0;i<6;i++)g.parts.push({x:co.x,y:cy,vx:(Math.random()-.5)*200,vy:Math.random()*200,life:.5,max:.5,s:3,col:'#ffe27a',k:'sp'});}}
  for(const f of g.fuels){if(f.got||Math.abs(f.x-C.x)>160)continue;const fy=g.ter.y(f.x)+40;if(near(f.x,fy,60)){f.got=1;g.fuel=1;g.outT=0;pop(C.def.fuel==='ev'?T('chargeUp'):T('fuelUp'),'#8fe36b');blip(520,1040,.2,'triangle',.09);}}
  // particles
  for(const w of C.wheels){if(w.ground&&w.drive&&(Math.abs(w.s*w.r)>140||w.slip>120)&&Math.random()<.6){const col=g.st.id==='agri'?'rgba(255,255,255,':g.st.id==='pamukkale'?'rgba(240,240,232,':'rgba('+(g.st.ground.grass===1?'110,85,60,':'200,165,115,');g.parts.push({x:w.x-w.r*.6,y:w.y-w.r*.8,vx:-Math.sign(w.s)*(60+Math.random()*120)+C.vx*.2,vy:40+Math.random()*120,life:.7,max:.7,s:5+Math.random()*7,col,k:'dust'});}}
@@ -1178,6 +1186,7 @@ function fillSettings(){$('sH').textContent=T('settings');$('sLangL').textConten
 function openHelp(from){backTo=from||'menu';$('hH').textContent=T('help');
  let h=HELP[L].map(([a,b])=>`<div class="tip"><div><b>${a}</b><br>${b}</div></div>`).join('');
  h+=`<div class="tip"><div style="width:100%"><b>${T('keys')}</b>`+KEYS[L].map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:2px 0"><span style="color:#cfe0ff">${k}</span><span>${v}</span></div>`).join('')+`</div></div>`;
+ h+=`<div class="tip"><div><b>${L==='tr'?'Lisanslar ve kaynaklar':'Licences and sources'}</b><br>${L==='tr'?'Motor, akçe ve çarpma sesleri: OpenGameArt CC0 (GGBotNet, artisticdude, rubberduck). Yazı tipleri: SIL OFL. Müzik: Mr. Anduv! FM, yapımcının kendi şarkıları. Çizimler bizim.':'Engine, coin and crash sounds: OpenGameArt CC0 (GGBotNet, artisticdude, rubberduck). Fonts: SIL OFL. Music: Mr. Anduv! FM, the developer’s own songs. Art is our own.'}</div></div>`;
  h+=`<div class="setrow"><span class="sig">Bir Mr. Anduv! yapımıdır.</span><button class="btn" id="hReset">${T('resetTips')}</button></div>`;
  $('hBody').innerHTML=h;$('hReset').onclick=()=>{SAVE.tips={};save();toast(T('tipsReset'));};show('help');}
 function closeSub(){if(backTo==='pause'){show('pause');}else{state='menu';show('menu');renderMenu();}}
