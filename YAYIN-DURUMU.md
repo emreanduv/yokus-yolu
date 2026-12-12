@@ -21,7 +21,9 @@ Görseller: `store/screenshots/{tr,en}/{iphone69,ipad13,play}` (`python3 araclar
 - [x] 21 Kas 2026 ~22:45: **1.0.1 App Store'da yayında** (acil inceleme). 
 - [x] 21 Kas 2026 23:18: 1.0.2 (8) Emre onayıyla App Review'a gönderildi — beş yeni araç (Marat 124, Egga, Bücek 75, Kersan Jast, Anadal STK-16); çerçeve evren kitabı 4e. 1.0.1 onaylanınca App Store'a gönderilecek.
 - Derleme tetikleri: `store/TETIK-IOS` (iOS derle), `store/DERLEME` (beklenen derleme no; TestFlight'a aç), `store/TETIK-APPSTORE` (metin, görsel, fiyat, IAP, derleme seçimi)
-- [ ] Emre: Play Console'da "Uygulama oluştur" (ücretli) + kapalı test listesi
+- [x] Play Console: uygulama açıldı (com.anduv.yokusyolu, "Yokuş Yolu: Hill Climb Cars"), uygulama içeriği beyanları, IARC (PEGI 3 / ESRB Everyone), mağaza girişi TR+EN, Tam Sürüm ürünü (com.anduv.yokusyolu.tamsurum, 1,99 $, etkin), dahili test "Mr. Anduv! Testçiler", kapalı test Alpha: testers-community@googlegroups.com, 178 ülke, sürüm 2 (1.0.4) (12 Ara 2026)
+- [ ] Play kapalı test: incelemeye gönder (Emre "gönder") → 12+ testçi, 14 gün → üretim başvurusu
+- [ ] Not: Android derlemesi CI'da imzasız (ANDROID_KEYSTORE_B64 sırrı yok); yerelde imzalanıp builds dalına konuyor
 - [ ] TestFlight + Play kapalı test → cihazda doğrulama → incelemeye gönder
 - [ ] Steam (Electron) ve Meta Horizon (WebXR/Quest) paketleri
 
