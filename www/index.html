@@ -234,7 +234,7 @@ const TX={
   reachB:'Bölüm {n}’e ulaş',freeNote:'Serbest sürüşte görev yok: istediğin kadar uzağa git, akçe topla, rekorunu kır. Garajda aracını geliştir; hazır olunca Bölümler sekmesinde 1923 bölümlük yola çık.',
   bolum:'Bölüm',m_mesafe:'{t} m’ye ulaş',m_akce:'Tek seferde {t} akçe topla',m_takla:'{t} takla at',m_ucus:'Toplam {t} sn havada kal',m_bidonsuz:'Bidon yok: {t} m’ye ulaş',m_menzil:'1923 m menziline ulaş',
   bolReward:'Bölüm ödülü',finalWin:'1923. bölüm!',bolWin:'Bölüm tamam!',bolFail:'Olmadı',nextB:'Bölüm {n}',finish:'BİTİŞ',malakli:'Malaklı eşlik etti',
-  fullT:'Tam Sürüm',fullText:'İlk 10 bölüm ücretsiz. Tam Sürüm ile yolun tamamı açılır:',fullList:['1923 bölümün hepsi, 10 sahne','Nemrut’tan Van Gölü’ne, Semerkant’tan Altaylar’a','Tek seferlik ödeme, reklam yok, abonelik yok'],
+  fullT:'Tam Sürüm',fullText:'İlk {n} bölüm ücretsiz. Tam Sürüm ile yolun tamamı açılır:',fullList:['1923 bölümün hepsi, 10 sahne','Nemrut’tan Van Gölü’ne, Semerkant’tan Altaylar’a','Tek seferlik ödeme, reklam yok, abonelik yok'],
   fullBuy:'Tam Sürümü al',restore:'Satın alımları geri yükle',notNow:'Şimdi değil',noStore:'Satın alma bu cihazda kullanılamıyor',buying:'Ödeme ekranı açılıyor…',buyFail:'Satın alma tamamlanmadı',noPurchase:'Geri yüklenecek satın alım bulunamadı',fullOk:'Tam Sürüm açıldı. İyi yolculuklar!',
   cFmT:'Mr. Anduv! FM',cFm:'Yolda müzik ister misin? Sağ üstteki FM’e dokun; basılı tutarsan sonraki şarkıya geçer.',cTakT:'Takla',cTak:'Rampadan havalanınca GAZ’a basılı tut, araç geriye döner. Tam tur atınca bırak, tekerleklerin üstüne in.',
   cMisT:'Görev',cMis:'Üstteki çubuk bölümün görevi. Doldurunca bölüm biter; ne kadar hızlı, o kadar yıldız.',
@@ -260,7 +260,7 @@ const TX={
   reachB:'Reach level {n}',freeNote:'Free ride has no goal: drive as far as you like, collect akçe and beat your record. Upgrade your ride in the garage, then take on the 1923-level road in the Levels tab.',
   bolum:'Level',m_mesafe:'Reach {t} m',m_akce:'Collect {t} akçe in one run',m_takla:'Do {t} flips',m_ucus:'Stay airborne {t} s in total',m_bidonsuz:'No fuel cans: reach {t} m',m_menzil:'Reach the 1923 m milestone',
   bolReward:'Level reward',finalWin:'Level 1923!',bolWin:'Level complete!',bolFail:'Not this time',nextB:'Level {n}',finish:'FINISH',malakli:'A Malaklı ran along',
-  fullT:'Full Version',fullText:'The first 10 levels are free. The Full Version opens the whole road:',fullList:['All 1923 levels across 10 stages','From Nemrut to Lake Van, from Samarkand to the Altai','One-time purchase, no ads, no subscription'],
+  fullT:'Full Version',fullText:'The first {n} levels are free. The Full Version opens the whole road:',fullList:['All 1923 levels across 10 stages','From Nemrut to Lake Van, from Samarkand to the Altai','One-time purchase, no ads, no subscription'],
   fullBuy:'Get the Full Version',restore:'Restore purchases',notNow:'Not now',noStore:'Purchases are not available on this device',buying:'Opening checkout…',buyFail:'Purchase not completed',noPurchase:'No purchase found to restore',fullOk:'Full Version unlocked. Enjoy the ride!',
   cFmT:'Mr. Anduv! FM',cFm:'Fancy some music on the road? Tap FM at the top right; hold it to skip to the next song.',cTakT:'Flip',cTak:'When you leave the ramp, hold GAS to rotate back. Let go after a full turn and land on your wheels.',
   cMisT:'Goal',cMis:'The bar at the top is the level’s goal. Fill it to finish; the faster, the more stars.',
@@ -1096,7 +1096,7 @@ function endRun(){const g=game;engineSet(false,0,0);
  const nx=nextBolum();const canNext=b&&win&&b.n<BOLUM_N;$('oNext').hidden=!canNext;$('oNext').textContent=T('nextB').replace('{n}',b?Math.min(b.n+1,BOLUM_N):'');
  $('oRetry').textContent=T('retry');$('oRetry').className=canNext?'btn':'btn go';$('oMenu').textContent=T('menu');$('oShare').textContent=T('shareRec');show('over');
  if(b&&win&&b.k===b.cnt&&b.s<STAGES.length-1)setTimeout(()=>toast(T('unlockedNext')+STAGES[b.s+1].name[L]),600);
- if(b&&win&&b.n===FREE_LIMIT&&needFull(FREE_LIMIT+1))setTimeout(()=>openFull(FREE_LIMIT+1),900);
+ if(b&&win&&PAID()&&!SAVE.full&&b.n===freeLimit())setTimeout(()=>openFull(freeLimit()+1),900);
  if(win&&window.BildirimOrtak)(BildirimOrtak.basari(), window.Titresim && Titresim.basari());
  maybeAskRate(win&&b&&b.n>=5&&(stars===3||b.k===b.cnt));}
 
@@ -1110,14 +1110,14 @@ $('pRes').onclick=()=>{state='play';show(null);lastT=performance.now();};
 $('pRetry').onclick=startRun;$('oRetry').onclick=startRun;$('oNext').onclick=goNext;
 const toMenu=()=>{engineSet(false,0,0);window.MrAnduvFM&&(MrAnduvFM.oyunBitti(),MrAnduvFM.acilis());state='menu';bolStage=null;show('menu');renderMenu();};$('pMenu').onclick=toMenu;$('oMenu').onclick=toMenu;
 
-/* ================= TAM SÜRÜM (ilk 10 bölüm ücretsiz; devamı tek seferlik 1,99 $) ================= */
-const FREE_LIMIT=10;
+/* ================= TAM SÜRÜM (G142 23 kuralı: ilk 23 bölüm ücretsiz; 23'ü geçmiş, satın almamış oyuncuya bir sonraki 23 katında kilit; devamı tek seferlik 1,99 $) ================= */
+const freeLimit=()=>{if(!SAVE.sinir23){SAVE.sinir23=23*Math.max(1,Math.ceil((nextBolum()||1)/23));save();}return SAVE.sinir23;};
 const PRODUCT='com.anduv.yokusyolu.tamsurum';
 const IAP=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.NativePurchases;
 const PAID=()=>{try{const p=window.Capacitor&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform();return p==='ios'||p==='android';}catch(e){return false;}};
-const needFull=n=>PAID()&&!SAVE.full&&n>FREE_LIMIT;
+const needFull=n=>PAID()&&!SAVE.full&&n>freeLimit();
 let fullFor=null;
-function openFull(n){fullFor=n||null;$('fH').textContent=T('fullT');$('fText').textContent=T('fullText');$('fList').innerHTML=T('fullList').map(x=>`<li>${x}</li>`).join('');
+function openFull(n){fullFor=n||null;$('fH').textContent=T('fullT');$('fText').textContent=T('fullText').replace('{n}',freeLimit());$('fList').innerHTML=T('fullList').map(x=>`<li>${x}</li>`).join('');
  $('fBuy').textContent=T('fullBuy');$('fRestore').textContent=T('restore');$('fLater').textContent=T('notNow');$('fMsg').textContent='';$('fPrice').textContent='';show('fullp');loadPrice();}
 async function loadPrice(){const P=IAP();if(!P)return;try{const r=await P.getProducts({productIdentifiers:[PRODUCT],productType:'inapp'});const pr=r&&r.products&&r.products[0];if(pr)$('fPrice').textContent=pr.priceString||'';}catch(e){}}
 async function buyFull(){const P=IAP();if(!P){$('fMsg').textContent=T('noStore');return false;}
