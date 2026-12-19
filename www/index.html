@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js?v=5"></script><script src="web-kilit.js"></script><script src="titresim.js"></script><script src="oyun-kolu.js"></script><script src="muzik/mranduv-fm.js"></script>
+<head><script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="web-kilit.js"></script><script src="titresim.js"></script><script src="oyun-kolu.js"></script><script src="muzik/mranduv-fm.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Yokuş Yolu</title>
@@ -273,7 +273,7 @@ const TX={
   cFuelT:'Fuel running low',cFuel:'Grab the fuel cans on the road to refill.',cChargeT:'Charge running low',cCharge:'Grab the green charge cells on the road.',
   cCoinT:'Akçe',cCoin:'Spend akçe in the garage to upgrade, and to unlock vehicles and stages.'}
 };
-const VERSION='1.0.9';
+const VERSION='1.0.10';
 const HELP={tr:[['1923 bölüm','Kapadokya’dan Altaylar’a 10 sahne, 1923 bölüm. Her bölümün bir görevi var: mesafe, akçe, takla, uçuş ya da bidonsuz yol. Hızlı bitir, üç yıldız al. İlk 10 bölüm ücretsiz; devamı Tam Sürüm ile.'],['Serbest sürüş','Açtığın sahnelerde görevsiz sür, rekorunu kır.'],['Gaz ve fren','Sağdaki GAZ pedalı ileri götürür. Soldaki FREN yavaşlatır, durunca geri vitese takar.'],['Havada denge','Havadayken GAZ aracı geriye, FREN öne yatırır. Tekerleklerin üstüne inmeye çalış.'],['Kafana dikkat','Keloğlan’ın başı, yani aracın tavanı yere değerse yolculuk biter.'],['Yakıt ve şarj','Yolda benzin bidonları var (Tagg T10 için yeşil şarj hücreleri). Bitmeden topla; yakıt biterse araç durur.'],['Akçe ve garaj','Akçeleri topla. Garajda motor, süspansiyon, lastik ve depoyu geliştir; yeni araç ve sahne aç.'],['Bonuslar','Havada tam tur takla ve uzun uçuşlar ekstra akçe kazandırır.'],['Hedef 1923 m','Her sahnenin hedefi 1923 metre. Ulaşınca 1923 akçe kazanırsın ve bir sonraki sahne açılır.']],
  en:[['1923 levels','10 stages and 1923 levels from Cappadocia to the Altai. Every level has a goal: distance, akçe, flips, airtime or a road without fuel cans. Finish fast for three stars. The first 10 levels are free; the rest come with the Full Version.'],['Free ride','Drive without a goal on stages you have opened and beat your record.'],['Gas and brake','The GAS pedal on the right drives you forward. BRAKE on the left slows you down and reverses once stopped.'],['Balance in the air','In the air, GAS tilts the car back and BRAKE tilts it forward. Try to land on your wheels.'],['Mind your head','If Keloğlan’s head, the car’s roof, touches the ground, the ride is over.'],['Fuel and charge','There are fuel cans on the road (green charge cells for the Tagg T10). Grab them before you run dry.'],['Akçe and garage','Collect akçe. Upgrade engine, suspension, tires and tank in the garage; unlock vehicles and stages.'],['Bonuses','Full flips in the air and long jumps earn extra akçe.'],['Goal 1923 m','Every stage’s goal is 1923 metres. Reach it to earn 1923 akçe and unlock the next stage.']]};
 const KEYS={tr:[['D / → / W / Boşluk','Gaz'],['A / ← / S','Fren / geri'],['P / Esc','Mola'],['R / N','Radyo aç-kapa / sonraki şarkı'],['Enter','Yola çık'],['Oyun kolu','RT / A / sağ: gaz · LT / sol: fren · Start: mola · menüde yön + A, B geri']],en:[['D / → / W / Space','Gas'],['A / ← / S','Brake / reverse'],['P / Esc','Pause'],['R / N','Radio on-off / next song'],['Enter','Hit the road'],['Controller','RT / A / right: gas · LT / left: brake · Start: pause · menus: d-pad + A, B back']]};
@@ -761,16 +761,18 @@ function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkit
  /* ortam: kuşlar (CC0, isaiah658); sürerken alçak, ses kapalıyken ve molada susar */
  fetch('sesler/kus.ses').then(r=>{if(!r.ok&&r.status!==0)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>{const p=AC.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(buf=>{const src=AC.createBufferSource(),kg=AC.createGain();src.buffer=buf;src.loop=true;kg.gain.value=0;src.connect(kg);kg.connect(AC.destination);src.start();eng.k=kg}).catch(()=>{});
 }catch(e){AC=null;}}
-function engineSet(on,rpm,gas,ev){if(!eng)return;const t=AC.currentTime;const mute=SAVE.muted||!on;if(eng.k)eng.k.gain.setTargetAtTime(mute?0:.07,t,.6);if(eng.s&&(ev||mute))eng.s.g.gain.setTargetAtTime(0,t,.06);
+// Ayarlar › Müzik / Ses efektleri ayrı ayrı kapanır (ortak ses-ayar.js, G150): müzik Mr. Anduv! FM'dir, motor/kuş/akçe efekt
+const efKapali=()=>SAVE.muted||!!(window.SesAyar&&!SesAyar.efekt());
+function engineSet(on,rpm,gas,ev){if(!eng)return;const t=AC.currentTime;const mute=efKapali()||!on;if(eng.k)eng.k.gain.setTargetAtTime(mute?0:.07,t,.6);if(eng.s&&(ev||mute))eng.s.g.gain.setTargetAtTime(0,t,.06);
  if(ev){eng.o1.type='sine';eng.o2.type='sine';eng.o1.frequency.setTargetAtTime(260+rpm*820,t,.05);eng.o2.frequency.setTargetAtTime(262+rpm*826,t,.05);eng.f.frequency.setTargetAtTime(2200,t,.1);eng.g.gain.setTargetAtTime(mute?0:.012+.02*gas,t,.06);}
  else if(eng.s&&!mute){const ss=eng.s;ss.src.playbackRate.setTargetAtTime(.72+rpm*1.05+gas*.08,t,.05);ss.g.gain.setTargetAtTime(.22+.3*gas,t,.06);eng.g.gain.setTargetAtTime(0,t,.06);}
  else{eng.o1.type='sawtooth';eng.o2.type='square';eng.o1.frequency.setTargetAtTime(38+rpm*95+gas*10,t,.05);eng.o2.frequency.setTargetAtTime(19+rpm*48+gas*5,t,.05);eng.f.frequency.setTargetAtTime(380+rpm*900+gas*300,t,.08);eng.g.gain.setTargetAtTime(mute?0:.035+.05*gas,t,.06);}}
-function blip(f1,f2,d,type,vol){if(!AC||SAVE.muted)return;try{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);}catch(e){}}
+function blip(f1,f2,d,type,vol){if(!AC||efKapali())return;try{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);}catch(e){}}
 /* kısa gerçek kayıtlar (CC0): akçe ve çarpma; yüklenmediyse sentez çalar */
 const KAYIT={},KSIRA={};function kayitYukle(ad){if(!AC||KAYIT[ad])return;KAYIT[ad]=1;fetch('sesler/'+ad+'.ses').then(r=>{if(!r.ok&&r.status!==0)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>{const p=AC.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(buf=>{KAYIT[ad]=buf}).catch(()=>{delete KAYIT[ad]})}
-function kayit(adlar,vol){if(!AC||SAVE.muted)return true;const i=(KSIRA[adlar[0]]=((KSIRA[adlar[0]]||0)+1)%adlar.length);const ad=adlar[i];const b=KAYIT[ad];if(!b||b===1){adlar.forEach(kayitYukle);return false}
+function kayit(adlar,vol){if(!AC||efKapali())return true;const i=(KSIRA[adlar[0]]=((KSIRA[adlar[0]]||0)+1)%adlar.length);const ad=adlar[i];const b=KAYIT[ad];if(!b||b===1){adlar.forEach(kayitYukle);return false}
  try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=.94+Math.random()*.12;g.gain.value=vol;s.connect(g);g.connect(AC.destination);s.start()}catch(e){}return true}
-function noise(d,vol){if(!AC||SAVE.muted)return;try{const n=AC.sampleRate*d,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=vol||.25;s.buffer=b;s.connect(g);g.connect(AC.destination);s.start();}catch(e){}}
+function noise(d,vol){if(!AC||efKapali())return;try{const n=AC.sampleRate*d,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=vol||.25;s.buffer=b;s.connect(g);g.connect(AC.destination);s.start();}catch(e){}}
 
 /* ================= 1923 BÖLÜM ================= */
 /* Türkiye'den Türk dünyasına 10 sahne: 9×192 + 195 = 1923. Her bölüm bir görev; her sahnenin son bölümü 1923 m menzili. */
@@ -1224,6 +1226,6 @@ try{['800 20px "Barlow Condensed"','700 20px "Barlow Condensed"','600 20px Rubik
 requestAnimationFrame(loop);
 </script>
 <script>/* Ekran uyanık kalsın (web, PWA, VR tarayıcı): dokunulmasa da kararmasın */(function(){var k=null;function al(){try{if(!k&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(x){k=x;x.addEventListener('release',function(){k=null;});}).catch(function(){});}catch(e){}}['pointerdown','keydown','touchend'].forEach(function(e){addEventListener(e,al,{passive:true});});document.addEventListener('visibilitychange',al);al();})();</script>
-<script src="bildirim-ortak.js"></script><script src="vitrin.js"></script><script src="bildirim-paket.js"></script>
+<script>window.SesAyar&&SesAyar.kur({ayarSatiri:'#sSnd',dil:()=>SAVE.lang||'tr'});</script><script src="bildirim-ortak.js"></script><script src="vitrin.js"></script><script src="bildirim-paket.js"></script>
 </body>
 </html>
