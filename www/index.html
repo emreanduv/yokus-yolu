@@ -1110,11 +1110,11 @@ $('pRes').onclick=()=>{state='play';show(null);lastT=performance.now();};
 $('pRetry').onclick=startRun;$('oRetry').onclick=startRun;$('oNext').onclick=goNext;
 const toMenu=()=>{engineSet(false,0,0);window.MrAnduvFM&&(MrAnduvFM.oyunBitti(),MrAnduvFM.acilis());state='menu';bolStage=null;show('menu');renderMenu();};$('pMenu').onclick=toMenu;$('oMenu').onclick=toMenu;
 
-/* ================= TAM SÜRÜM (G142 23 kuralı: ilk 23 bölüm ücretsiz; 23'ü geçmiş, satın almamış oyuncuya bir sonraki 23 katında kilit; devamı tek seferlik 1,99 $) ================= */
-const freeLimit=()=>{if(!SAVE.sinir23){SAVE.sinir23=23*Math.max(1,Math.ceil((nextBolum()||1)/23));save();}return SAVE.sinir23;};
+/* ================= TAM SÜRÜM (G142 38 kuralı: ilk 38 bölüm ücretsiz; 38'i geçmiş, satın almamış oyuncuya bir sonraki 38 katında kilit; devamı tek seferlik 1,99 $) ================= */
+const freeLimit=()=>{if(!SAVE.sinir38){SAVE.sinir38=38*Math.max(1,Math.ceil((nextBolum()||1)/38));save();}return SAVE.sinir38;};
 const PRODUCT='com.anduv.yokusyolu.tamsurum';
 const IAP=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.NativePurchases;
-/* web (başka bilgisayar): 23 kuralı geçerli, kilit ekranı mağaza ve MrAnduvOS bağlantılı (ortak/web-kilit.js) */
+/* web (başka bilgisayar): 38 kuralı geçerli, kilit ekranı mağaza ve MrAnduvOS bağlantılı (ortak/web-kilit.js) */
 const WEBKILIT=()=>!!(window.WebKilit&&WebKilit.var());
 const PAID=()=>{if(WEBKILIT())return true;try{const p=window.Capacitor&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform();return p==='ios'||p==='android';}catch(e){return false;}};
 const needFull=n=>PAID()&&!SAVE.full&&n>freeLimit();
