@@ -1,3 +1,6 @@
+1.0.10:
+- Ayarlar'da Müzik ve Ses efektleri ayrı ayrı açılıp kapanır. Spotify ya da başka bir uygulamada müzik dinlerken Müzik'i kapat, motor ve yol sesleri sürsün.
+
 1.0.5:
 - Gerçek motor sesi: araç devirlendikçe sesi değişir; elektrikli araçlar kendi sesiyle.
 - Ortam sesi: kırda kuşlar; akçe toplarken ve çarpışmada yeni sesler.

@@ -1,3 +1,6 @@
+1.0.10:
+- Music and Sound effects can be turned on and off separately in Settings. Listening to Spotify? Turn Music off and keep the engine and road sounds.
+
 1.0.5:
 - Real engine sound: it changes with the revs; electric cars keep their own sound.
 - Ambient sound: birds in the countryside; new sounds when collecting coins and crashing.
