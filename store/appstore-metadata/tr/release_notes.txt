@@ -1,3 +1,5 @@
+Müzik açıkken yaşanan takılma giderildi, oyun yeniden akıcı.
+
 1.0.10:
 - Ayarlar'da Müzik ve Ses efektleri ayrı ayrı açılıp kapanır. Spotify ya da başka bir uygulamada müzik dinlerken Müzik'i kapat, motor ve yol sesleri sürsün.
 

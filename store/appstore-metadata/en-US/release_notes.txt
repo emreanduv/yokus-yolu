@@ -1,3 +1,5 @@
+Fixed stutter while music is playing; smooth again.
+
 1.0.10:
 - Music and Sound effects can be turned on and off separately in Settings. Listening to Spotify? Turn Music off and keep the engine and road sounds.
 
