@@ -13,7 +13,7 @@ Direksiyonda Keloğlan: Kapadokya'dan Altay'a 10 sahnede 11 efsane araçla yoku�
 | Audience | Her yaş, gündelik oyuncu; Türkçe + İngilizce |
 | Platforms and input | iOS, Android, (Steam, Quest uygun olanlarda) · Gaz/fren dokunmatik; klavye; oyun kolu |
 | Session | Bölüm 1–2 dk; 1923 bölüm |
-| Engine | Web + Capacitor; ayrıca `unity/` ve `unreal/` iskeleti (G115) |
+| Engine | Web + Capacitor |
 | Scope | Yayında / yayına hazırlanıyor; 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm) |
 | References | Fizikli tepe tırmanma oyunları |
 
