@@ -16,7 +16,7 @@
 
 ## Google Play
 **Kısa açıklama (TR, ≤80):** Tepe tırmanma yarışı: 1923 bölüm, Kapadokya’dan Altaylar’a klasik araçlar!
-**Short description (EN, ≤80):** Hill climb racing: 1923 levels from Cappadocia to the Altai in classic cars!
+**Short description (EN, ≤80):** Hill racing: 1923 levels from Cappadocia to the Altai in classic cars!
 **Uzun açıklama:** `appstore-metadata/tr/description.txt` ile aynı (EN: `appstore-metadata/en-US/description.txt`).
 **Görseller:** simge `play-icon-512.png`, özellik görseli `play-feature-1024x500.png`, telefon ekran görüntüleri `screenshots/{tr,en}/play/*.png` (1920×1080).
 
