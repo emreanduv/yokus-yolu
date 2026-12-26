@@ -95,7 +95,7 @@ html,body{margin:0;height:100%;background:#0c1426;overflow:hidden;font:500 15px/
 .bb.fin{background:linear-gradient(#ffe39a,var(--gold))}
 .note{padding:8px 2px 2px;color:#4a3a22;font-size:12.5px}
 #hudBtns{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));display:none;gap:8px;z-index:5}
-#hFM{font:900 13px "DM Sans";letter-spacing:.5px}#hFM.onair{color:#ffcf4a;border-color:#ffcf4a;box-shadow:0 0 10px rgba(255,207,74,.5)}#fmTk{position:fixed;z-index:12;top:calc(max(8px,env(safe-area-inset-top)) + 54px);right:max(10px,env(safe-area-inset-right));max-width:60vw;padding:5px 10px;border-radius:9px;background:rgba(16,28,51,.88);border:1px solid #ffcf4a;color:#ffcf4a;font:700 14px "Barlow Condensed",sans-serif;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hFM[hidden]{display:none}#hFM{font:900 13px "DM Sans";letter-spacing:.5px}#hFM.onair{color:#ffcf4a;border-color:#ffcf4a;box-shadow:0 0 10px rgba(255,207,74,.5)}#fmTk{position:fixed;z-index:12;top:calc(max(8px,env(safe-area-inset-top)) + 54px);right:max(10px,env(safe-area-inset-right));max-width:60vw;padding:5px 10px;border-radius:9px;background:rgba(16,28,51,.88);border:1px solid #ffcf4a;color:#ffcf4a;font:700 14px "Barlow Condensed",sans-serif;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ib{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(16,28,51,.6);color:#fff;font:900 16px 'DM Sans';display:flex;align-items:center;justify-content:center;cursor:pointer}
 .pedal{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));width:clamp(90px,15vw,140px);height:clamp(110px,19vw,170px);display:none;z-index:4;cursor:pointer}
 .pedal svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
@@ -146,10 +146,10 @@ html,body{margin:0;height:100%;background:#0c1426;overflow:hidden;font:500 15px/
     <div class="band"><div class="crest">1923</div><div class="t"><h1>Yokuş <em>Yolu</em></h1><small id="mSub"></small></div>
       <div class="coins"><span class="coin-i"></span><span id="mCoins">0</span></div></div>
     <div class="tabs">
-      <div class="tab on" data-t="stage" id="tStage"></div>
-      <div class="tab" data-t="bolum" id="tBol"></div>
-      <div class="tab" data-t="car" id="tCar"></div>
-      <div class="tab" data-t="garage" id="tGar"></div>
+      <div class="tab on" data-kol data-t="stage" id="tStage"></div>
+      <div class="tab" data-kol data-t="bolum" id="tBol"></div>
+      <div class="tab" data-kol data-t="car" id="tCar"></div>
+      <div class="tab" data-kol data-t="garage" id="tGar"></div>
     </div>
     <div class="content" id="content"></div>
     <div class="alt">
@@ -1028,7 +1028,7 @@ function renderMenu(){
  if(tab==='bolum'){
   if(bolStage===null)bolStage=bolum(Math.min(nx,BOLUM_N)).s;
   const chips=document.createElement('div');chips.className='chips';
-  STAGES.forEach((st,i)=>{const first=STAGE_START[i],open=first<=nx;const d=document.createElement('div');d.className='chip'+(i===bolStage?' sel':'')+(open?'':' lock');
+  STAGES.forEach((st,i)=>{const first=STAGE_START[i],open=first<=nx;const d=document.createElement('div');d.className='chip'+(i===bolStage?' sel':'')+(open?'':' lock');d.dataset.kol='';
    d.appendChild(stageThumb(st,264,116));const cn=document.createElement('div');cn.className='cn';cn.innerHTML=`${st.name[L]}<span class="cp">${fmt(stageDone(i))}/${SAY[i]} · ${first}–${first+SAY[i]-1}</span>`;d.appendChild(cn);
    d.onclick=()=>{if(open){bolStage=i;renderMenu();}else toast(T('stLocked'));};chips.appendChild(d);});
   ct.appendChild(chips);
@@ -1043,7 +1043,7 @@ function renderMenu(){
   const note=document.createElement('div');note.className='note';note.textContent=T('bolNote');ct.appendChild(note);
   setTimeout(()=>{const c=ct.querySelector('.bb.cur');if(c)c.scrollIntoView({block:'center'});const s=ct.querySelector('.chip.sel');if(s)s.scrollIntoView({inline:'center',block:'nearest'});},0);}
  else if(tab==='stage'){const wrap=document.createElement('div');wrap.className='cards';
-  STAGES.forEach((st,i)=>{const own=STAGE_START[i]<=nx;const d=document.createElement('div');d.className='card'+(SAVE.sel.stage===st.id?' sel':'');
+  STAGES.forEach((st,i)=>{const own=STAGE_START[i]<=nx;const d=document.createElement('div');d.className='card'+(SAVE.sel.stage===st.id?' sel':'');d.dataset.kol='';
    d.appendChild(stageThumb(st,400,208));
    const ci=document.createElement('div');ci.className='ci';ci.innerHTML=`<div class="nm">${st.name[L]}</div><div class="sb">${st.sub[L]}</div><div class="sb" style="margin-top:4px;color:#8a4a1c;font-weight:700">${T('best')}: ${Math.floor(SAVE.best[st.id]||0)} m ${((SAVE.best[st.id]||0)>=1923)?'· 1923 ✓':''}</div>`;
    if(!own){const lk=document.createElement('div');lk.className='lk';lk.textContent=T('reachB').replace('{n}',STAGE_START[i]);d.appendChild(lk);}
@@ -1142,7 +1142,19 @@ pedal('gas','gas');pedal('brk','brake');
 addEventListener('keydown',e=>{if(['ArrowRight','KeyD','ArrowUp','KeyW','Space'].includes(e.code)){input.gas=1;if(state==='play')e.preventDefault();}if(['ArrowLeft','KeyA','ArrowDown','KeyS'].includes(e.code))input.brake=1;if(e.code==='Escape'||e.code==='KeyP'){if(state==='play')$('hPause').onclick();else if(state==='paused')$('pRes').onclick();}if(e.code==='Enter'){if(state==='menu')$('goBtn').onclick();else if(state==='over'){if(!$('oNext').hidden)goNext();else startRun();}}});
 addEventListener('keyup',e=>{if(['ArrowRight','KeyD','ArrowUp','KeyW','Space'].includes(e.code))input.gas=0;if(['ArrowLeft','KeyA','ArrowDown','KeyS'].includes(e.code))input.brake=0;});
 /* Oyun kolu (G111): kol klavye tuşlarına çevrilir. RT/A gaz, LT fren, Start mola; menüde yön + A, B geri */
-if(window.OyunKolu)OyunKolu.kur({esle:{a:'Space',b:'ArrowLeft',x:'Space',y:'KeyN',lb:'KeyR',rb:'KeyN',lt:'ArrowLeft',rt:'ArrowRight',geri:'KeyR',baslat:'KeyP'},menu:()=>state!=='play',geriMenu:()=>{if(state==='paused'){$('pRes').onclick();return true}return false},dil:()=>{try{return SAVE.lang||'tr'}catch(e){return'tr'}}});
+if(window.OyunKolu)(()=>{
+ /* Seçince yeniden çizilen menüde (sekme, sahne, araç, garaj) odak aynı sırada kalır */
+ let yer=null;const SEC='[data-kol],button';
+ document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('#content '+SEC.split(',').join(',#content '));yer=x?[tab,[...$('content').querySelectorAll(SEC)].indexOf(x)]:null;},true);
+ const pad=()=>[...(navigator.getGamepads?navigator.getGamepads():[])].find(g=>g&&g.connected&&g.buttons.length);
+ const acik=()=>{const e=document.querySelector('.scr.on');return e?e.id:'';};
+ OyunKolu.kur({esle:{a:'Space',b:'ArrowLeft',x:'Space',y:'KeyN',lb:'KeyR',rb:'KeyN',lt:'ArrowLeft',rt:'ArrowRight',geri:'KeyR',baslat:'KeyP'},
+  menu:()=>{const g=state!=='play'&&acik()==='help'&&pad();if(g){const y=[g.axes[1],g.axes[3]].find(v=>Math.abs(v||0)>.3)||(g.buttons[13].pressed?1:g.buttons[12].pressed?-1:0);if(y)$('hBody').scrollTop+=y*9;}return state!=='play';},
+  ilk:()=>{const a=acik();if(a==='menu'){if(yer&&yer[0]===tab){const x=$('content').querySelectorAll(SEC)[yer[1]];if(x)return x;}return $('goBtn');}
+   return a==='pause'?$('pRes'):a==='over'?($('oNext').hidden?$('oRetry'):$('oNext')):a==='fullp'?$('fLater'):null;},
+  geriMenu:()=>{const a=acik();if(state==='paused'&&a==='pause'){$('pRes').onclick();return true}if(a==='help'){$('hClose').click();return true}if(a==='setp'){$('sClose').click();return true}if(a==='over'){$('oMenu').click();return true}if(a==='fullp'){$('fLater').click();return true}return a==='lang';},
+  dil:()=>{try{return SAVE.lang||'tr'}catch(e){return'tr'}}});
+})();
 addEventListener('blur',()=>{input.gas=input.brake=0;});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')$('hPause').onclick();});
 
