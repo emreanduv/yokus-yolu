@@ -920,7 +920,7 @@ function render(){
  // ads
  for(const a of g.ads){if(a.x<vx0||a.x>vx1)continue;const y=g.ter.y(a.x);const X=sx(a.x),Y=sy(y);const bw=200*S,bh=70*S;
   c.fillStyle='#3b3f46';c.fillRect(X-bw*.35,Y-bh-40*S,6*S,bh+40*S);c.fillRect(X+bw*.35-6*S,Y-bh-40*S,6*S,bh+40*S);
-  const n=PANOLAR.length,tur=Math.floor(g.t/7),pn=PANOLAR[((a.i*5+tur*3)%n+n)%n];
+  const n=PANOLAR.length,tur=Math.floor(g.t/7),pn=PANOLAR[((a.i*7+tur*3)%n+n)%n];
   c.fillStyle=pn[1];rr(c,X-bw/2,Y-bh-60*S,bw,bh,5*S);c.fill();const sh=c.createLinearGradient(0,Y-bh-60*S,0,Y-60*S);sh.addColorStop(0,'rgba(255,255,255,.16)');sh.addColorStop(.5,'rgba(255,255,255,0)');sh.addColorStop(1,'rgba(0,0,0,.22)');c.fillStyle=sh;c.fill();
   c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=2*S;c.stroke();
   c.textAlign='center';c.textBaseline='middle';c.fillStyle=pn[2];let fs=26;c.font=`800 ${fs*S}px "Barlow Condensed"`;while(c.measureText(pn[0]).width>bw*.9&&fs>10){fs--;c.font=`800 ${fs*S}px "Barlow Condensed"`;}
