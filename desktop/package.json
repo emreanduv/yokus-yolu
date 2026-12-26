@@ -1,6 +1,6 @@
 {
   "name": "yokus-yolu-desktop",
-  "productName": "Yokuş Yolu",
+  "productName": "Yokus Yolu",
   "version": "1.0.12",
   "description": "Yokuş Yolu, klasik otomobillerle tepe tırmanma yarışı",
   "author": "Mr. Anduv!",
@@ -20,7 +20,7 @@
   },
   "build": {
     "appId": "com.anduv.yokusyolu.desktop",
-    "productName": "Yokuş Yolu",
+    "productName": "Yokus Yolu",
     "copyright": "© 2026 Mr. Anduv!",
     "directories": {
       "output": "dist",
@@ -63,7 +63,10 @@
       "identity": "-",
       "hardenedRuntime": false,
       "gatekeeperAssess": false,
-      "artifactName": "macos-${version}.${ext}"
+      "artifactName": "macos-${version}.${ext}",
+      "extendInfo": {
+        "CFBundleDisplayName": "Yokuş Yolu"
+      }
     },
     "linux": {
       "target": [
