@@ -32,4 +32,4 @@ Görseller: `store/screenshots/{tr,en}/{iphone69,ipad13,play}` (`python3 araclar
 
 ## Android yükleme anahtarı — KAYBETME
 `yokusyolu-upload.jks`, alias `upload` (23 Aralık 2026'da yenilenen anahtar), şifre `SIFRE-OKU.txt` (git dışında; Google Drive "Yokuş Yolu — Yedekler" klasörüne de koy)
-SHA-256: 35:CD:EC:03:CB:4F:0A:97:B2:E4:D4:F9:58:1A:B6:10:29:A0:9D:9E:26:BE:7F:52:74:8F:E3:5B:9C:1D:65:7A
+SHA-256: BE:DD:26:F6:B6:25:24:32:F2:28:31:CF:15:0B:50:2A:E3:A4:23:58:D0:E3:08:2A:D3:34:BB:5E:4E:12:9D:FC
