@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """TestFlight: son derlemeyi bekle, dış test grubunu kur, testçileri ekle, derlemeyi ver, Beta incelemesine gönder."""
-import os, time, jwt, requests
+import json, os, time, jwt, requests
 from test_ekibi import ekip, gizle
 B='https://api.appstoreconnect.apple.com/v1'
 APP=os.environ['APP_ID']; GRUP='Mr. Anduv! Testçileri'
@@ -54,8 +54,12 @@ if src:
             if loc in ml: patch(f"/betaAppLocalizations/{ml[loc]['id']}",{'data':{'type':'betaAppLocalizations','id':ml[loc]['id'],'attributes':a}})
             else: post('/betaAppLocalizations',{'data':{'type':'betaAppLocalizations','attributes':dict(a,locale=loc),'relationships':{'app':{'data':{'type':'apps','id':APP}}}}})
     except Exception as e: print('yerelleştirme kopyalanamadı:',e)
-# 4) "Neyi test etmeli"
-for loc,txt in [('tr','İlk sürüm: 6 sahne, 5 araç, garaj geliştirmeleri, 1923 m hedefi. Lütfen dil seçimi, sürüş, ipucu kartları, Ayarlar (puan, bize yaz, paylaş, verilerimi sil) ve iPad görünümünü deneyin.'),('en-US','First release: 6 stages, 5 vehicles, garage upgrades, 1923 m goal. Please try language choice, driving, tip cards, Settings and the iPad layout.')]:
+# 4) "Neyi test etmeli": mağazayla aynı metin (store/appstore-metadata/<dil>/release_notes.txt).
+# Bu iş 2 saatte bir çalışır: main yeni sürüme geçmiş ama derleme eskiyse, eski derlemenin notuna dokunulmaz.
+SURUM=json.load(open('package.json'))['version']; DSURUM=get(f'/builds/{bid}/preReleaseVersion')['data']['attributes']['version']
+if DSURUM!=SURUM: print('derleme',DSURUM,'repo',SURUM,'→ test notu yazılmadı')
+for loc in (['tr','en-US'] if DSURUM==SURUM else []):
+    txt=open(f'store/appstore-metadata/{loc}/release_notes.txt',encoding='utf-8').read().strip()
     ex=[x for x in get(f'/builds/{bid}/betaBuildLocalizations')['data'] if x['attributes']['locale']==loc]
     if ex: patch(f"/betaBuildLocalizations/{ex[0]['id']}",{'data':{'type':'betaBuildLocalizations','id':ex[0]['id'],'attributes':{'whatsNew':txt}}})
     else: post('/betaBuildLocalizations',{'data':{'type':'betaBuildLocalizations','attributes':{'locale':loc,'whatsNew':txt},'relationships':{'build':{'data':{'type':'builds','id':bid}}}}})

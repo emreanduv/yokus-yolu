@@ -1,11 +1,4 @@
-Fixed stutter while music is playing; smooth again.
-
-1.0.10:
-- Music and Sound effects can be turned on and off separately in Settings. Listening to Spotify? Turn Music off and keep the engine and road sounds.
-
-1.0.5:
-- Real engine sound: it changes with the revs; electric cars keep their own sound.
-- Ambient sound: birds in the countryside; new sounds when collecting coins and crashing.
-- More realistic terrain: soil layers and pebbles in the hillside cross-section.
-- "Skip guide" on tip cards.
-- Small fixes and improvements.
+- Text is now easy to read everywhere: gauges, buttons, menus and windows, on light and dark backgrounds.
+- Text no longer overlaps on narrow screens.
+- "Delete my data" asks first and keeps the Full Version you bought.
+- "How to Play" now shows the right number: the first 38 levels are free.

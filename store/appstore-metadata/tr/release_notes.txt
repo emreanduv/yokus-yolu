@@ -1,11 +1,4 @@
-Müzik açıkken yaşanan takılma giderildi, oyun yeniden akıcı.
-
-1.0.10:
-- Ayarlar'da Müzik ve Ses efektleri ayrı ayrı açılıp kapanır. Spotify ya da başka bir uygulamada müzik dinlerken Müzik'i kapat, motor ve yol sesleri sürsün.
-
-1.0.5:
-- Gerçek motor sesi: araç devirlendikçe sesi değişir; elektrikli araçlar kendi sesiyle.
-- Ortam sesi: kırda kuşlar; akçe toplarken ve çarpışmada yeni sesler.
-- Arazi daha gerçekçi: yamaç kesitinde toprak katmanları ve çakıllar.
-- İpucu kartında "Rehberi atla".
-- Küçük düzeltmeler ve iyileştirmeler.
+- Yazılar artık her yerde rahat okunuyor: göstergeler, düğmeler, menüler ve pencereler, açık ve koyu zeminde.
+- Dar ekranlarda yazılar üst üste binmiyor.
+- "Verilerimi sil" önce soruyor ve satın aldığın Tam Sürüm'ü koruyor.
+- "Nasıl Oynanır" doğru sayıyı söylüyor: ilk 38 bölüm ücretsiz.

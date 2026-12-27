@@ -1,3 +1,4 @@
-Müzik açıkken yaşanan takılma giderildi, oyun yeniden akıcı.
-
-İlk 38 bölüm artık ücretsiz: Tam Sürüm'den önce oyunu daha uzun dene. 38'i çoktan geçtiysen kaldığın yerin üstündeki ilk 38 katına kadar sürersin. Tam Sürüm'ü alanlar için hiçbir şey değişmedi.
+- Yazılar artık her yerde rahat okunuyor: göstergeler, düğmeler, menüler ve pencereler, açık ve koyu zeminde.
+- Dar ekranlarda yazılar üst üste binmiyor.
+- "Verilerimi sil" önce soruyor ve satın aldığın Tam Sürüm'ü koruyor.
+- "Nasıl Oynanır" doğru sayıyı söylüyor: ilk 38 bölüm ücretsiz.
