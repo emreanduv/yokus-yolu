@@ -23,7 +23,6 @@ BildirimOrtak.kur({
     ]
   },
   ayarSatiri: '#sShare',
-  silDugmesi: '#setErase',
   kayitAnahtari: /^yokusyolu_v1$/,
   renk: { zemin: '#1b1d22', yazi: '#f4f1ea', vurgu: '#f0b43a' }
 });
