@@ -26,7 +26,8 @@ Görseller: `store/screenshots/{tr,en}/{iphone69,ipad13,play}` (`python3 araclar
 - [x] Google onayı (12 Ara 2026); 13 Ara: 12+ testçi kayıtlı. Üretim başvurusu ≈ 26-28 Ara
 - [x] Testers Community: 1 Starter kredisi bağlandı (12 Ara 2026, 15 testçi, 16 gün; kalan kredi 4) → 12+ testçi, 14 gün → üretim başvurusu
 - [ ] Not: Android derlemesi CI'da imzasız (ANDROID_KEYSTORE_B64 sırrı yok); yerelde imzalanıp builds dalına konuyor
-- [ ] TestFlight + Play kapalı test → cihazda doğrulama → incelemeye gönder
+- [x] 27 Ara 2026 10:13: Google Play üretim erişimi başvurusu gönderildi (cevaplar store/play-uretim-erisimi.md); Google cevabı e-postayla, ~7 gün
+- [ ] Onay gelince: üretim kanalına güncel sürüm (1.0.13) + vitrin URUNLER Play paket adı
 - [ ] Steam (Electron) ve Meta Horizon (WebXR/Quest) paketleri
 
 ## Android yükleme anahtarı — KAYBETME
