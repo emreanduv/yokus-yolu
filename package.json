@@ -1,6 +1,6 @@
 {
   "name": "yokus-yolu",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "private": true,
   "description": "Yokuş Yolu - yerli klasik otomobillerle tepe tırmanma yarışı (iOS + Android, Capacitor)",
   "scripts": {
