@@ -40,6 +40,8 @@ html,body{margin:0;height:100%;background:#0c1426;overflow:hidden;font:500 15px/
 .sig{font-size:12.5px;font-weight:800;color:#6b3d1c;letter-spacing:.02em}
 .band .sig,.hdr .sig{color:#d3def3}
 .btn{font:800 15px 'DM Sans',sans-serif;border:0;border-radius:10px;padding:10px 14px;background:linear-gradient(#f7f2e8,#ddd3c1);color:var(--ink);box-shadow:0 2px 0 #0004;cursor:pointer}
+/* oyun kolunun seçim çerçevesi: sarı halka iki koyu halkanın arasında, krem kâğıtta da koyu sahnede de görünür */
+html .kol-odak{outline-color:#ffd54a!important;box-shadow:0 0 0 9px rgba(12,20,38,.92)!important}
 .btn:active{transform:translateY(1px);filter:brightness(1.05)}
 .btn.go{color:#fff;background:linear-gradient(var(--red-yazi),var(--red));box-shadow:0 3px 0 #7a0a1c,inset 0 1px 0 #ff8a96;font:900 18px 'DM Sans';padding:12px 22px}
 .btn.gold{background:linear-gradient(#ffe39a,var(--gold));color:#2a1d0c}
@@ -1158,11 +1160,15 @@ if(window.OyunKolu)(()=>{
  document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('#content '+SEC.split(',').join(',#content '));yer=x?[tab,[...$('content').querySelectorAll(SEC)].indexOf(x)]:null;},true);
  const pad=()=>[...(navigator.getGamepads?navigator.getGamepads():[])].find(g=>g&&g.connected&&g.buttons.length);
  const acik=()=>{const e=document.querySelector('.scr.on');return e?e.id:'';};
- OyunKolu.kur({esle:{a:'Space',b:'ArrowLeft',x:'Space',y:'KeyN',lb:'KeyR',rb:'KeyN',lt:'ArrowLeft',rt:'ArrowRight',geri:'KeyR',baslat:'KeyP'},
-  menu:()=>{const g=state!=='play'&&acik()==='help'&&pad();if(g){const y=[g.axes[1],g.axes[3]].find(v=>Math.abs(v||0)>.3)||(g.buttons[13].pressed?1:g.buttons[12].pressed?-1:0);if(y)$('hBody').scrollTop+=y*9;}return state!=='play';},
+ /* Pencereyi kapatan düğme basılı kaldıkça yolda sayılmaz: Start molayı yeniden açmaz, A gaza, B frene geçmez */
+ const ESLE={a:'Space',b:'ArrowLeft',x:'Space',y:'KeyN',lb:'KeyR',rb:'KeyN',lt:'ArrowLeft',rt:'ArrowRight',geri:'KeyR',baslat:'KeyP'};let yut={},pencereydi=true;
+ const kesim=m=>{if(!m&&pencereydi){yut={};const g=pad();Object.keys(ESLE).forEach((k,i)=>{const b=g&&g.buttons[i];if(b&&(b.pressed||b.value>.5))yut[ESLE[k]]=1;});}pencereydi=m;return m;};
+ addEventListener('keydown',e=>{if(e._oyunKolu&&yut[e.code])e.stopImmediatePropagation();},true);addEventListener('keyup',e=>{if(e._oyunKolu)delete yut[e.code];},true);
+ OyunKolu.kur({esle:ESLE,
+  menu:()=>{const g=state!=='play'&&acik()==='help'&&pad();if(g){const y=[g.axes[1],g.axes[3]].find(v=>Math.abs(v||0)>.3)||(g.buttons[13].pressed?1:g.buttons[12].pressed?-1:0);if(y)$('hBody').scrollTop+=y*9;}return kesim(state!=='play');},
   ilk:()=>{const a=acik();if(a==='menu'){if(yer&&yer[0]===tab){const x=$('content').querySelectorAll(SEC)[yer[1]];if(x)return x;}return $('goBtn');}
    return a==='pause'?$('pRes'):a==='over'?($('oNext').hidden?$('oRetry'):$('oNext')):a==='fullp'?$('fLater'):a==='silp'?$('silNo'):null;},
-  geriMenu:()=>{const a=acik();if(state==='paused'&&a==='pause'){$('pRes').onclick();return true}if(a==='help'){$('hClose').click();return true}if(a==='silp'){if(!kayitSilindi)eraseNo();return true}if(a==='setp'){$('sClose').click();return true}if(a==='over'){$('oMenu').click();return true}if(a==='fullp'){$('fLater').click();return true}return a==='lang';},
+  geriMenu:()=>{const a=acik(),bil=$('bilOrtakH');if(bil){bil.click();return true}if(state==='paused'&&a==='pause'){$('pRes').onclick();return true}if(a==='help'){$('hClose').click();return true}if(a==='silp'){if(!kayitSilindi)eraseNo();return true}if(a==='setp'){$('sClose').click();return true}if(a==='over'){$('oMenu').click();return true}if(a==='fullp'){$('fLater').click();return true}return a==='lang';},
   dil:()=>{try{return SAVE.lang||'tr'}catch(e){return'tr'}}});
 })();
 addEventListener('blur',()=>{input.gas=input.brake=0;});
