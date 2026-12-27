@@ -9,7 +9,7 @@ Görseller: `store/screenshots/{tr,en}/{iphone69,ipad13,play}` (`python3 araclar
 - [x] Capacitor iOS + Android projesi, simge ve açılış ekranı
 - [x] İş akışları: `ios.yml` (TestFlight), `android.yml` (AAB), `appstore-surum.yml` (metin+görsel), `asc-bundle-id.yml`
 - [x] Gizlilik sayfası yayında
-- [x] Repo açıldı (emreanduv/yokus-yolu). Derleme tetiği: store/TETIK-IOS ve store/TETIK-ANDROID dosyasını değiştirip main'e gönder
+- [x] Repo açıldı (emreanduv/yokus-yolu). iOS derleme tetiği: store/TETIK-IOS dosyasını değiştirip main'e gönder. Android derlemesi yalnız elle başlatılır
 - [ ] Emre: repo sırları/değişkeni (ASC_KEY_P8, ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, FEEDBACK_MAIL)
 - [x] App Store Connect kaydı (id 6836515355), TestFlight 1.0.0 (1) beta onaylı, test grubu kuruldu
 - [x] App Store 1.0.0: metin + ekran görüntüleri TR/EN, kategori Yarış, yaş 4+, fiyat 1,99 $, bölgeler (Çin hariç), inceleme bilgileri, derleme seçili (`store/TETIK-APPSTORE` → appstore-hazir.yml)
